@@ -48,17 +48,17 @@ export default function HomeView({ onNavigate, onStartExam, onFilterArchive, com
                 ব্যাখ্যাসহ প্রশ্নব্যাংক, রুটিন, বয়স ও নেগেটিভ মার্কিং ক্যালকুলেটর এবং প্রিন্টেবল OMR শিট — সব এক প্ল্যাটফর্মে।
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   onClick={() => onStartExam('bcs-mini')}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-600/30 transition hover:scale-[1.02] hover:brightness-110"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-600/30 transition hover:scale-[1.02] hover:brightness-110"
                 >
                   <PlayCircle className="h-5 w-5" />
                   ফ্রি ডেমো পরীক্ষা দিন
                 </button>
                 <button
                   onClick={() => onNavigate('archive')}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
                 >
                   <BookOpen className="h-5 w-5" />
                   প্রশ্নব্যাংক দেখুন

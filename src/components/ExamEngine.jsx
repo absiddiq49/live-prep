@@ -467,11 +467,11 @@ export default function ExamEngine({ initialPresetId, bookmarks, onToggleBookmar
             })}
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
             <button
               onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
               disabled={currentIdx === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 sm:px-4 sm:text-sm dark:border-slate-700 dark:text-slate-200"
             >
               <ArrowLeft className="h-4 w-4" /> পূর্ববর্তী
             </button>
@@ -490,14 +490,14 @@ export default function ExamEngine({ initialPresetId, bookmarks, onToggleBookmar
             {currentIdx < questions.length - 1 ? (
               <button
                 onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 sm:px-4 sm:text-sm"
               >
                 পরবর্তী <ArrowRight className="h-4 w-4" />
               </button>
             ) : (
               <button
                 onClick={submitExam}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:px-4 sm:text-sm"
               >
                 সাবমিট করুন
               </button>

@@ -89,7 +89,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       <Header
         activeView={activeView}
