@@ -43,7 +43,7 @@ export default function Header({ activeView, setActiveView, darkMode, setDarkMod
           <BrandLogo className="h-9 w-9" showPulse />
           <div>
             <div className="flex items-center gap-1 leading-none">
-              <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              <span className="text-lg font-bold text-slate-900 dark:text-white">
                 প্রস্তুতি <span className="text-orange-500">লাইভ</span>
               </span>
               <span className="hidden rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 sm:inline-block dark:bg-blue-900/50 dark:text-blue-300">

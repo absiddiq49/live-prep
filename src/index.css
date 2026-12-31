@@ -4,10 +4,11 @@
 
 @layer base {
   :root {
-    font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Noto Sans Bengali", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
   }
 
   html,
@@ -19,8 +20,8 @@
   body {
     background-color: #f8f9fc;
     color: #0f172a;
-    line-height: 1.6;
-    font-feature-settings: "kern" 1, "liga" 1;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
@@ -29,12 +30,29 @@
     color: #e2e8f0;
   }
 
-  /* Prevent Bangla matra/vowel clipping inside headings & buttons */
+  /* Prevent Bangla matra splitting & vowel clipping */
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  p,
+  span,
+  a {
+    letter-spacing: 0;
+  }
+
   h1,
   h2,
   h3,
   h4 {
-    line-height: 1.32;
+    line-height: 1.38;
+  }
+
+  /* Clean crisp numbers for phone numbers / TrxID / codes */
+  .font-mono {
+    font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-variant-numeric: tabular-nums;
   }
 }
 

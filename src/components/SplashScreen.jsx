@@ -92,7 +92,7 @@ export default function SplashScreen({ onFinish }) {
       {/* Brand Wordmark */}
       <div className="splash-text mt-6 text-center">
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-bold sm:text-4xl">
             প্রস্তুতি <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">লাইভ</span>
           </h1>
           <span className="rounded-md bg-blue-500/30 px-2 py-0.5 text-xs font-bold text-sky-200 ring-1 ring-white/15">

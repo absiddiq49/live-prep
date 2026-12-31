@@ -35,7 +35,7 @@ export default function HomeView({ onNavigate, onStartExam, onFilterArchive, com
                 লগইন ও অ্যাপ ডাউনলোড ছাড়াই সরাসরি ওয়েব ভার্সনে পরীক্ষা দিন
               </div>
 
-              <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              <h1 className="mt-5 text-3xl font-bold leading-snug sm:text-5xl">
                 ঘরে বসেই সকল{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
                   প্রতিযোগিতামূলক চাকরির
