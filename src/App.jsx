@@ -9,6 +9,7 @@ import ArchiveView from './components/ArchiveView';
 import ResourcesView from './components/ResourcesView';
 import ToolsView from './components/ToolsView';
 import PackagesView from './components/PackagesView';
+import AdminView from './components/AdminView';
 
 function loadStorage(key, fallback) {
   try {
@@ -134,6 +135,7 @@ export default function App() {
           />
         )}
         {activeView === 'packages' && <PackagesView />}
+        {activeView === 'admin' && <AdminView />}
       </main>
 
       {/* Footer */}
@@ -155,6 +157,7 @@ export default function App() {
                 <li><button onClick={() => handleNavigate('archive')} className="hover:text-blue-600">সেন্ট্রাল প্রশ্নব্যাংক</button></li>
                 <li><button onClick={() => handleNavigate('tools')} className="hover:text-blue-600">স্মার্ট কম্পাস™</button></li>
                 <li><button onClick={() => handleNavigate('packages')} className="hover:text-blue-600">প্যাকেজসমূহ</button></li>
+                <li><button onClick={() => handleNavigate('admin')} className="hover:text-blue-600">অ্যাডমিন / পেমেন্ট চেক</button></li>
               </ul>
             </div>
             <div>

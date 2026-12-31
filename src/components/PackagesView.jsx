@@ -179,13 +179,16 @@ export default function PackagesView() {
 
     setError('');
     const order = {
+      id: `ord-${Date.now()}`,
       pkgName: selectedPkg.name,
       amount: selectedPkg.price,
       method: activeProvider.name,
+      providerId: activeProvider.id,
       paidTo: activeProvider.number,
       sender: senderNumber.trim(),
       trxId: trxId.trim().toUpperCase(),
       time: new Date().toLocaleString('bn-BD'),
+      status: 'Pending',
     };
     try {
       const existing = JSON.parse(localStorage.getItem('liveprep_orders') || '[]');
