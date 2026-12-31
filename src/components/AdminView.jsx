@@ -18,7 +18,16 @@ import {
 } from 'lucide-react';
 import MfsLogo from './MfsLogo';
 
-const DEMO_PIN = '1234';
+const ADMIN_PASS_HASH = '04d0542a0a96f5ae7e30f4977cf5f3427038c51381d021db084e4e41976ac826';
+const MAX_ATTEMPTS = 5;
+const LOCK_MS = 30000;
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 function loadOrders() {
   try {
@@ -72,6 +81,8 @@ export default function AdminView() {
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
+  const [attempts, setAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState(0);
   const [tab, setTab] = useState('orders');
   const [orders, setOrders] = useState(() => loadOrders());
   const [subscribers, setSubscribers] = useState(() => loadSubscribers());
@@ -85,15 +96,33 @@ export default function AdminView() {
     'প্রিয় পরীক্ষার্থী,\n\nপ্রস্তুতি লাইভ (LivePrep BD)-এ নতুন ফ্রি মডেল টেস্ট ও চলমান সরকারি চাকরির সার্কুলার হালনাগাদ করা হয়েছে।\n\nএখনই অংশ নিন: https://absiddiq49.github.io/live-prep/\n\nশুভকামনায়,\nটিম প্রস্তুতি লাইভ'
   );
 
-  const handleUnlock = (e) => {
+  const handleUnlock = async (e) => {
     e.preventDefault();
-    if (pin.trim() === DEMO_PIN) {
+    const now = Date.now();
+    if (now < lockedUntil) {
+      const waitSec = Math.ceil((lockedUntil - now) / 1000);
+      setPinError(`অনেকবার ভুল চেষ্টা হয়েছে। ${waitSec} সেকেন্ড পর আবার চেষ্টা করুন।`);
+      return;
+    }
+    const hashed = await sha256Hex(pin.trim());
+    if (hashed === ADMIN_PASS_HASH) {
       setUnlocked(true);
+      setPin('');
       setPinError('');
+      setAttempts(0);
       setOrders(loadOrders());
       setSubscribers(loadSubscribers());
     } else {
-      setPinError('ভুল পিন! ডেমো পিন হলো: 1234');
+      const nextAttempts = attempts + 1;
+      setAttempts(nextAttempts);
+      setPin('');
+      if (nextAttempts >= MAX_ATTEMPTS) {
+        setLockedUntil(Date.now() + LOCK_MS);
+        setAttempts(0);
+        setPinError('নিরাপত্তার কারণে ৩০ সেকেন্ডের জন্য লক করা হয়েছে।');
+      } else {
+        setPinError(`ভুল পাসকোড। অবশিষ্ট চেষ্টা: ${MAX_ATTEMPTS - nextAttempts} বার।`);
+      }
     }
   };
 
@@ -235,16 +264,17 @@ export default function AdminView() {
             অ্যাডমিন পোর্টাল
           </h1>
           <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            পেমেন্ট ও সাবস্ক্রাইবার ব্যবস্থাপনার জন্য পিন দিন (ডেমো পিন: <strong className="font-mono text-blue-600 dark:text-blue-400">1234</strong>)
+            এই অংশটি শুধুমাত্র অনুমোদিত অ্যাডমিনের জন্য সংরক্ষিত।
           </p>
 
-          <form onSubmit={handleUnlock} className="mt-5 space-y-3">
+          <form onSubmit={handleUnlock} className="mt-5 space-y-3" autoComplete="off">
             <input
               type="password"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
-              placeholder="পিন লিখুন (1234)"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-center font-mono text-base font-bold text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              placeholder="অ্যাডমিন পাসকোড লিখুন"
+              autoComplete="new-password"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             {pinError && <p className="text-xs font-semibold text-rose-600">{pinError}</p>}
             <button
