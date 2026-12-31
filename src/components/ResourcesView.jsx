@@ -41,7 +41,7 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
   const filteredPdfs = PDF_RESOURCES.filter((p) => (pdfFilter === 'সব' ? true : p.access === pdfFilter));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="omr-page-wrapper mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <div className="no-print">
         <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
           ওয়েব-ফার্স্ট ফ্রি রিসোর্স
@@ -283,32 +283,110 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
             </button>
           </div>
 
-          <div className="omr-print-area rounded-2xl border border-slate-300 bg-white p-6 text-slate-900 shadow-sm">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-3">
-              <div>
-                <h2 className="text-lg font-extrabold">প্রস্তুতি লাইভ (LivePrep BD) — OMR উত্তরপত্র</h2>
-                <p className="text-xs text-slate-600">কালো বলপয়েন্ট কলম দিয়ে বৃত্তটি সম্পূর্ণ ভরাট করুন · মোট প্রশ্ন: {omrCount}</p>
+          {/* A4 1-Page Printable OMR Sheet */}
+          <div className="omr-print-area relative rounded-2xl border-2 border-slate-900 bg-white p-4 text-slate-900 shadow-sm sm:p-6">
+            {/* Corner OMR registration marks */}
+            <span className="absolute top-2 left-2 h-2.5 w-2.5 bg-slate-900" aria-hidden="true" />
+            <span className="absolute top-2 right-2 h-2.5 w-2.5 bg-slate-900" aria-hidden="true" />
+            <span className="absolute bottom-2 left-2 h-2.5 w-2.5 bg-slate-900" aria-hidden="true" />
+            <span className="absolute bottom-2 right-2 h-2.5 w-2.5 bg-slate-900" aria-hidden="true" />
+
+            {/* Compact Exam Header */}
+            <div className="mb-3 border-b-2 border-slate-900 px-3 pb-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold leading-tight sm:text-lg">
+                    প্রস্তুতি লাইভ (LivePrep BD) — OMR উত্তরপত্র ({omrCount} নম্বর)
+                  </h2>
+                  <p className="text-[10px] text-slate-600">
+                    নির্দেশনা: কালো বলপয়েন্ট কলম দিয়ে সঠিক বৃত্তটি সম্পূর্ণ ভরাট করুন। ঘষামাজা বা ফ্লুইড ব্যবহার করবেন না।
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 text-[10px] font-bold">
+                  <span>সেট:</span>
+                  {['A', 'B', 'C', 'D'].map((s) => (
+                    <span
+                      key={s}
+                      className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-900"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="text-xs font-semibold">
-                নাম: ______________________ &nbsp; তারিখ: ___________
+
+              <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] font-semibold sm:grid-cols-4">
+                <div className="border-b border-dotted border-slate-500 pb-0.5">নাম:</div>
+                <div className="border-b border-dotted border-slate-500 pb-0.5">রোল নং:</div>
+                <div className="border-b border-dotted border-slate-500 pb-0.5">তারিখ:</div>
+                <div className="border-b border-dotted border-slate-500 pb-0.5">প্রাপ্ত নম্বর:</div>
               </div>
             </div>
-            <div className={`grid gap-x-4 gap-y-1.5 text-xs ${omrCount === 200 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'}`}>
-              {Array.from({ length: omrCount }, (_, i) => (
-                <div key={i} className="flex items-center gap-1.5 border-b border-slate-200 py-1">
-                  <span className="w-7 text-right font-bold tabular-nums">{i + 1}.</span>
-                  <div className="flex items-center gap-1">
-                    {BUBBLE_LABELS.map((b) => (
-                      <span
-                        key={b}
-                        className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-700 text-[10px] font-semibold"
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
+
+            {/* Bubble Grid — ordered column-wise top-to-bottom like real BCS/Bank OMR */}
+            {(() => {
+              const cols = omrCount === 200 ? 5 : omrCount === 100 ? 4 : 2;
+              const perCol = Math.ceil(omrCount / cols);
+              const gridCls =
+                omrCount === 200
+                  ? 'omr-grid-200 grid grid-cols-2 gap-x-3 sm:grid-cols-3 md:grid-cols-5'
+                  : omrCount === 100
+                  ? 'omr-grid-100 grid grid-cols-2 gap-x-4 sm:grid-cols-4'
+                  : 'omr-grid-50 grid grid-cols-1 gap-x-6 sm:grid-cols-2';
+              const bubbleCls =
+                omrCount === 200
+                  ? 'omr-bubble-200 h-4 w-4 text-[9px]'
+                  : omrCount === 100
+                  ? 'omr-bubble-100 h-5 w-5 text-[10px]'
+                  : 'omr-bubble-50 h-6 w-6 text-[11px]';
+
+              return (
+                <div className={gridCls}>
+                  {Array.from({ length: cols }, (_, colIdx) => {
+                    const start = colIdx * perCol;
+                    const end = Math.min(omrCount, start + perCol);
+                    return (
+                      <div key={colIdx} className="space-y-0">
+                        {Array.from({ length: end - start }, (_, rowIdx) => {
+                          const qNum = start + rowIdx + 1;
+                          return (
+                            <div
+                              key={qNum}
+                              className={`flex items-center justify-between border-b border-slate-200 ${
+                                omrCount === 200 ? 'omr-row-200 py-0.5' : 'py-1'
+                              }`}
+                            >
+                              <span
+                                className={`font-mono font-bold tabular-nums ${
+                                  omrCount === 200 ? 'w-6 text-[9px]' : 'w-7 text-[11px]'
+                                }`}
+                              >
+                                {qNum}.
+                              </span>
+                              <div className="flex items-center gap-1">
+                                {BUBBLE_LABELS.map((b) => (
+                                  <span
+                                    key={b}
+                                    className={`flex items-center justify-center rounded-full border border-slate-800 font-semibold ${bubbleCls}`}
+                                  >
+                                    {b}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              );
+            })()}
+
+            {/* Compact Footer */}
+            <div className="mt-2.5 flex items-center justify-between border-t border-slate-400 px-3 pt-1.5 text-[9px] font-semibold text-slate-600">
+              <span>প্রস্তুতি লাইভ — live-prep (A4 One-Page OMR)</span>
+              <span>পরীক্ষার্থীর স্বাক্ষর: ___________________</span>
             </div>
           </div>
         </div>
