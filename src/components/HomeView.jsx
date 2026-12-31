@@ -206,7 +206,7 @@ export default function HomeView({ onNavigate, onStartExam, onFilterArchive, com
           {EXAM_TRACKS.map((track) => (
             <button
               key={track.id}
-              onClick={() => onFilterArchive(track.id)}
+              onClick={() => (track.id === 'Police' ? onNavigate('police') : onFilterArchive(track.id))}
               className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500"
             >
               <div>

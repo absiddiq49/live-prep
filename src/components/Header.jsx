@@ -11,6 +11,7 @@ import {
   FileText,
   CreditCard,
   Home,
+  Shield,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { id: 'home', label: 'হোম', icon: Home },
   { id: 'exam', label: 'লাইভ পরীক্ষা', icon: PlayCircle },
   { id: 'archive', label: 'প্রশ্নব্যাংক', icon: BookOpen },
+  { id: 'police', label: 'পুলিশ পদোন্নতি', icon: Shield },
   { id: 'resources', label: 'রিসোর্স ও OMR', icon: FileText },
   { id: 'tools', label: 'কম্পাস ও টুলস', icon: Compass },
   { id: 'packages', label: 'প্যাকেজ', icon: CreditCard },

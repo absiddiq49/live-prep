@@ -363,6 +363,18 @@ export const EXAM_TRACKS = [
     routines: '৫+ রুটিন',
     description: 'সহকারী জজ নিয়োগ প্রিলিমিনারি ও লিখিত পরীক্ষার পূর্ণাঙ্গ কোর্স।',
   },
+  {
+    id: 'Police',
+    name: 'পুলিশ পদোন্নতি',
+    badge: 'নতুন ট্র্যাক',
+    color: 'from-blue-800 to-slate-900',
+    accent: 'blue',
+    marks: 'PHQ সিলেবাস',
+    negative: 'লিখিত + ভাইভা',
+    duration: 'বিভাগীয়',
+    routines: 'PRB ও আইন',
+    description: 'কনস্টেবল→ASI, ASI→SI ও SI→Inspector পরীক্ষার PRB, CrPC, পেনাল কোড ও ড্রাফটিং।',
+  },
 ];
 
 export const EXAM_PRESETS = [
