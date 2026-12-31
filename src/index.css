@@ -65,6 +65,93 @@
   background: rgba(100, 116, 139, 0.55);
 }
 
+/* Splash Screen Logo Animations */
+@keyframes splash-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-draw {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes splash-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-bar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.splash-tile {
+  transform-origin: center;
+  animation: splash-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-card-back {
+  opacity: 0;
+  animation: splash-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.splash-card-mid {
+  opacity: 0;
+  animation: splash-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+
+.splash-card-front {
+  opacity: 0;
+  animation: splash-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+}
+
+.splash-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: splash-draw 0.55s ease-out 0.65s forwards;
+}
+
+.splash-dot {
+  opacity: 0;
+  transform-origin: 101px 27px;
+  animation: splash-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards;
+}
+
+.splash-text {
+  opacity: 0;
+  animation: splash-fade-up 0.55s ease-out 0.45s forwards;
+}
+
+.splash-progress {
+  animation: splash-bar 1.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 /* Print styles for Printable OMR Sheet */
 @media print {
   body {

@@ -1,16 +1,20 @@
-# React + Vite
+# প্রস্তুতি লাইভ (LivePrep BD)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+বাংলাদেশের **বিসিএস (BCS)**, **ব্যাংক জব**, **প্রাথমিক শিক্ষক**, **NTRCA**, **গ্রেড ৯–২০**, **বার কাউন্সিল** ও **বিজেএস (BJS)** পরীক্ষার্থীদের জন্য আধুনিক, ওয়েব-ফার্স্ট প্রস্তুতি প্ল্যাটফর্ম।
 
-Currently, two official plugins are available:
+**Live Demo:** [https://absiddiq49.github.io/live-prep/](https://absiddiq49.github.io/live-prep/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## মূল ফিচারসমূহ
+- **লগইন ছাড়াই ফ্রি ডেমো ও লাইভ মডেল টেস্ট** — টাইমার, নেগেটিভ মার্কিং (`-0.50` / `-0.25`), প্রশ্ন নেভিগেটর, অনুমিত মেধাক্রম ও রেফারেন্সসহ ব্যাখ্যা
+- **ব্যাখ্যাসহ প্রশ্নব্যাংক (Central Archive)** — পরীক্ষা ও বিষয়ভিত্তিক ফিল্টার, ইনস্ট্যান্ট উত্তর ও বুকমার্ক
+- **স্মার্ট কম্পাস™ (Compass Analytics)** — Readiness Score, টপিক হিটম্যাপ, ভুল প্রশ্ন রিভিশন ও বুকমার্ক তালিকা (`localStorage` সংরক্ষিত)
+- **বাংলাদেশি জব প্রিপ টুলস** — ৩২ বছর বয়সসীমা অনুযায়ী বয়স যোগ্যতা ক্যালকুলেটর ও নেগেটিভ মার্কিং / কাট-অফ ক্যালকুলেটর
+- **প্রিন্টেবল OMR শিট জেনারেটর** — ৫০, ১০০ ও ২০০ নম্বরের OMR শিট সরাসরি ব্রাউজার থেকে প্রিন্ট / PDF সেভ
+- **রিসোর্স লাইব্রেরি** — পরীক্ষার রুটিন, চলমান জব সার্কুলার (ডেডলাইন কাউন্টডাউনসহ), ফ্রি PDF প্রিভিউ ও ভিডিও চ্যাপ্টার প্রিভিউ
+- **কাস্টম ব্র্যান্ড লোগো, ফ্যাভিকন ও অ্যানিমেটেড স্প্ল্যাশ স্ক্রিন** + **Light / Dark Mode** ও **`Ctrl+K` গ্লোবাল সার্চ**
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## লোকাল রান
+```bash
+npm install
+npm run dev
+```

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MessageCircle, X } from 'lucide-react';
 import Header from './components/Header';
+import SplashScreen from './components/SplashScreen';
 import SearchModal from './components/SearchModal';
 import HomeView from './components/HomeView';
 import ExamEngine from './components/ExamEngine';
@@ -25,6 +26,7 @@ export default function App() {
   const [examPresetId, setExamPresetId] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
 
   const [darkMode, setDarkMode] = useState(() => loadStorage('liveprep_dark', false));
   const [bookmarks, setBookmarks] = useState(() => loadStorage('liveprep_bookmarks', []));
@@ -88,6 +90,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       <Header
         activeView={activeView}
         setActiveView={handleNavigate}
@@ -134,7 +137,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="no-print border-t border-slate-200 bg-white pt-12 pb-8 dark:border-slate-800 dark:bg-[#070a12]">
+      <footer className="no-print border-t border-slate-200 bg-white pt-12 pb-20 dark:border-slate-800 dark:bg-[#070a12]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>

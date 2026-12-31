@@ -12,6 +12,7 @@ import {
   CreditCard,
   Home,
 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'হোম', icon: Home },
@@ -39,9 +40,7 @@ export default function Header({ activeView, setActiveView, darkMode, setDarkMod
           onClick={() => navigate('home')}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-blue-600 shadow-md shadow-orange-500/20">
-            <span className="text-lg font-extrabold text-white">প</span>
-          </div>
+          <BrandLogo className="h-9 w-9" showPulse />
           <div>
             <div className="flex items-center gap-1 leading-none">
               <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
