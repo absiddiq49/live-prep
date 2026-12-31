@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Phone, Mail, MessageCircle, X } from 'lucide-react';
+import {
+  Phone,
+  Mail,
+  MessageCircle,
+  X,
+  ArrowUp,
+  ChevronRight,
+  Clock,
+  Sparkles,
+  CheckCircle2,
+  Send,
+} from 'lucide-react';
 import Header from './components/Header';
+import BrandLogo from './components/BrandLogo';
+import MfsLogo from './components/MfsLogo';
 import SplashScreen from './components/SplashScreen';
 import SearchModal from './components/SearchModal';
 import HomeView from './components/HomeView';
@@ -28,6 +41,8 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
 
   const [darkMode, setDarkMode] = useState(() => loadStorage('liveprep_dark', false));
   const [bookmarks, setBookmarks] = useState(() => loadStorage('liveprep_bookmarks', []));
@@ -138,57 +153,200 @@ export default function App() {
         {activeView === 'admin' && <AdminView />}
       </main>
 
-      {/* Footer */}
-      <footer className="no-print border-t border-slate-200 bg-white pt-12 pb-20 dark:border-slate-800 dark:bg-[#070a12]">
+      {/* Modern Footer */}
+      <footer className="no-print border-t border-slate-200 bg-white pt-10 pb-20 dark:border-slate-800 dark:bg-[#070b14]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Newsletter / Daily Update CTA Strip */}
+          <div className="mb-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#2563eb] p-6 text-white shadow-lg sm:flex-row sm:items-center sm:p-7">
             <div>
-              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                প্রস্তুতি <span className="text-orange-500">লাইভ</span>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-amber-300">
+                <Sparkles className="h-3.5 w-3.5" /> ফ্রি আপডেট এলার্ট
+              </div>
+              <h3 className="mt-2 text-lg font-bold sm:text-xl">
+                প্রতিদিনের ফ্রি মডেল টেস্ট ও জব সার্কুলার পান
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                বাংলাদেশের বিসিএস, ব্যাংক, প্রাইমারি, NTRCA ও সকল চাকরি পরীক্ষার্থীদের জন্য আধুনিক ও ওয়েব-ফার্স্ট প্রস্তুতি প্ল্যাটফর্ম।
+              <p className="mt-0.5 text-xs text-blue-100 sm:text-sm">
+                কোনো স্প্যাম নয় — শুধু গুরুত্বপূর্ণ সরকারি চাকরির বিজ্ঞপ্তি ও সাপ্তাহিক রুটিন।
               </p>
             </div>
-            <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">প্ল্যাটফর্ম</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><button onClick={() => handleNavigate('exam')} className="hover:text-blue-600">লাইভ ডেমো পরীক্ষা</button></li>
-                <li><button onClick={() => handleNavigate('archive')} className="hover:text-blue-600">সেন্ট্রাল প্রশ্নব্যাংক</button></li>
-                <li><button onClick={() => handleNavigate('tools')} className="hover:text-blue-600">স্মার্ট কম্পাস™</button></li>
-                <li><button onClick={() => handleNavigate('packages')} className="hover:text-blue-600">প্যাকেজসমূহ</button></li>
-                <li><button onClick={() => handleNavigate('admin')} className="hover:text-blue-600">অ্যাডমিন / পেমেন্ট চেক</button></li>
+            {subscribed ? (
+              <div className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-2.5 text-sm font-bold text-emerald-200 ring-1 ring-emerald-400/40">
+                <CheckCircle2 className="h-4 w-4" /> সফলভাবে যুক্ত হয়েছেন!
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (newsletterEmail.trim().includes('@')) {
+                    setSubscribed(true);
+                    setNewsletterEmail('');
+                  }
+                }}
+                className="flex w-full max-w-sm items-center gap-2"
+              >
+                <input
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="আপনার ইমেইল লিখুন..."
+                  className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-blue-200 outline-none focus:border-amber-300"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-md transition hover:brightness-110"
+                >
+                  <Send className="h-4 w-4" /> সাবস্ক্রাইব
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Main 4-Column Footer Grid */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
+            {/* Brand & Accepted MFS */}
+            <div className="lg:col-span-4">
+              <button
+                onClick={() => handleNavigate('home')}
+                className="flex items-center gap-2.5 text-left focus:outline-none"
+              >
+                <BrandLogo className="h-10 w-10" />
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    প্রস্তুতি <span className="text-orange-500">লাইভ</span>
+                  </h3>
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    LivePrep BD · Web Edition
+                  </p>
+                </div>
+              </button>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                বাংলাদেশের বিসিএস, ব্যাংক, প্রাইমারি, NTRCA ও সকল চাকরি পরীক্ষার্থীদের জন্য আধুনিক, বিজ্ঞাপনমুক্ত ও ওয়েব-ফার্স্ট প্রস্তুতি প্ল্যাটফর্ম।
+              </p>
+
+              <p className="mt-4 text-[11px] font-bold uppercase text-slate-400">গ্রহণকৃত পেমেন্ট মাধ্যম</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                {['bkash', 'nagad', 'rocket', 'upay'].map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => handleNavigate('packages')}
+                    className="flex h-8 w-14 items-center justify-center rounded-lg border border-slate-200 bg-white px-1.5 py-1 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-400"
+                    title={`${m.toUpperCase()} Send Money`}
+                  >
+                    <MfsLogo id={m} className="max-h-5 w-full" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Platform Links */}
+            <div className="lg:col-span-2">
+              <h4 className="mb-3.5 text-sm font-bold text-slate-900 dark:text-white">প্ল্যাটফর্ম</h4>
+              <ul className="space-y-2 text-sm">
+                {[
+                  { label: 'লাইভ ডেমো পরীক্ষা', view: 'exam', badge: 'ফ্রি', badgeCls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
+                  { label: 'সেন্ট্রাল প্রশ্নব্যাংক', view: 'archive' },
+                  { label: 'স্মার্ট কম্পাস™', view: 'tools' },
+                  { label: 'প্যাকেজসমূহ', view: 'packages' },
+                  { label: 'পেমেন্ট চেক', view: 'admin', badge: 'Admin', badgeCls: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => handleNavigate(item.view)}
+                      className="group flex items-center gap-1.5 text-slate-600 transition hover:translate-x-1 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-blue-600" />
+                      <span>{item.label}</span>
+                      {item.badge && (
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${item.badgeCls}`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">রিসোর্স ও টুলস</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><button onClick={() => handleNavigate('resources', 'routines')} className="hover:text-blue-600">পরীক্ষার রুটিন</button></li>
-                <li><button onClick={() => handleNavigate('resources', 'circulars')} className="hover:text-blue-600">চলমান জব সার্কুলার</button></li>
-                <li><button onClick={() => handleNavigate('resources', 'pdfs')} className="hover:text-blue-600">ফ্রি PDF নোটস</button></li>
-                <li><button onClick={() => handleNavigate('resources', 'omr')} className="hover:text-blue-600">প্রিন্টেবল OMR শিট</button></li>
+
+            {/* Resources Links */}
+            <div className="lg:col-span-3">
+              <h4 className="mb-3.5 text-sm font-bold text-slate-900 dark:text-white">রিসোর্স ও টুলস</h4>
+              <ul className="space-y-2 text-sm">
+                {[
+                  { label: 'পরীক্ষার রুটিন', view: 'resources', sub: 'routines' },
+                  { label: 'চলমান জব সার্কুলার', view: 'resources', sub: 'circulars', badge: 'নতুন', badgeCls: 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300' },
+                  { label: 'ফ্রি PDF ও নোটস', view: 'resources', sub: 'pdfs' },
+                  { label: 'ভিডিও ক্লাস প্রিভিউ', view: 'resources', sub: 'videos' },
+                  { label: 'প্রিন্টেবল OMR শিট', view: 'resources', sub: 'omr' },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => handleNavigate(item.view, item.sub)}
+                      className="group flex items-center gap-1.5 text-slate-600 transition hover:translate-x-1 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-blue-600" />
+                      <span>{item.label}</span>
+                      {item.badge && (
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${item.badgeCls}`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">সহায়তা</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li>
-                  <a href="tel:+8801743507177" className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400">
-                    <Phone className="h-4 w-4 text-blue-600" />
-                    <span className="font-mono">01743-507177</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400">
-                    <Mail className="h-4 w-4 text-blue-600" />
-                    <span>support@liveprep-bd.com</span>
-                  </a>
-                </li>
-              </ul>
+
+            {/* Support Contact Cards */}
+            <div className="lg:col-span-3">
+              <h4 className="mb-3.5 text-sm font-bold text-slate-900 dark:text-white">সহায়তা ও যোগাযোগ</h4>
+              <div className="space-y-2.5">
+                <a
+                  href="tel:+8801743507177"
+                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-50/70 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-600"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300">
+                    <Phone className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">হটলাইন / WhatsApp</p>
+                    <p className="font-mono text-xs font-bold text-slate-900 dark:text-white">01743-507177</p>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:support@liveprep-bd.com"
+                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-50/70 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-600"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">ইমেইল সহায়তা</p>
+                    <p className="truncate text-xs font-bold text-slate-900 dark:text-white">support@liveprep-bd.com</p>
+                  </div>
+                </a>
+
+                <p className="flex items-center gap-1.5 px-1 text-xs text-slate-500 dark:text-slate-400">
+                  <Clock className="h-3.5 w-3.5 text-emerald-500" />
+                  প্রতিদিন সকাল ৯টা – রাত ১১টা
+                </p>
+              </div>
             </div>
           </div>
-          <div className="mt-8 border-t border-slate-100 pt-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-            © ২০২৬ প্রস্তুতি লাইভ (LivePrep BD) — বাংলাদেশি পরীক্ষার্থীদের জন্য নির্মিত ওয়েব অ্যাপ।
+
+          {/* Bottom Copyright Bar */}
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
+            <p>© ২০২৬ প্রস্তুতি লাইভ (LivePrep BD) — সর্বস্বত্ব সংরক্ষিত।</p>
+            <div className="flex items-center gap-4">
+              <span>বাংলাদেশের পরীক্ষার্থীদের জন্য নির্মিত</span>
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <ArrowUp className="h-3.5 w-3.5" /> উপরে যান
+              </button>
+            </div>
           </div>
         </div>
       </footer>
