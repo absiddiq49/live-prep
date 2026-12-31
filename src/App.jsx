@@ -177,9 +177,28 @@ export default function App() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (newsletterEmail.trim().includes('@')) {
+                  const email = newsletterEmail.trim().toLowerCase();
+                  if (email.includes('@')) {
+                    try {
+                      const prev = JSON.parse(localStorage.getItem('liveprep_subscribers') || '[]');
+                      if (!prev.some((s) => s.email === email)) {
+                        const next = [
+                          {
+                            id: `sub-${Date.now()}`,
+                            email,
+                            date: new Date().toLocaleString('bn-BD'),
+                            status: 'Active',
+                          },
+                          ...prev,
+                        ];
+                        localStorage.setItem('liveprep_subscribers', JSON.stringify(next));
+                      }
+                    } catch {
+                      // Ignore storage errors
+                    }
                     setSubscribed(true);
                     setNewsletterEmail('');
+                    setTimeout(() => setSubscribed(false), 4000);
                   }
                 }}
                 className="flex w-full max-w-sm items-center gap-2"
@@ -248,7 +267,7 @@ export default function App() {
                   { label: 'সেন্ট্রাল প্রশ্নব্যাংক', view: 'archive' },
                   { label: 'স্মার্ট কম্পাস™', view: 'tools' },
                   { label: 'প্যাকেজসমূহ', view: 'packages' },
-                  { label: 'পেমেন্ট চেক', view: 'admin', badge: 'Admin', badgeCls: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
+                  { label: 'অ্যাডমিন পোর্টাল', view: 'admin', badge: 'Admin', badgeCls: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
                 ].map((item) => (
                   <li key={item.label}>
                     <button
