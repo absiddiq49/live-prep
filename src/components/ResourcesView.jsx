@@ -292,7 +292,7 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
             <span className="absolute bottom-2 right-2 h-2.5 w-2.5 bg-slate-900" aria-hidden="true" />
 
             {/* Compact Exam Header */}
-            <div className="mb-3 border-b-2 border-slate-900 px-3 pb-2.5">
+            <div className="omr-header mb-3 border-b-2 border-slate-900 px-3 pb-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold leading-tight sm:text-lg">
@@ -339,6 +339,12 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
                   : omrCount === 100
                   ? 'omr-bubble-100 h-5 w-5 text-[10px]'
                   : 'omr-bubble-50 h-6 w-6 text-[11px]';
+              const rowCls =
+                omrCount === 200
+                  ? 'omr-row-200 py-0.5'
+                  : omrCount === 100
+                  ? 'omr-row-100 py-1'
+                  : 'omr-row-50 py-1';
 
               return (
                 <div className={gridCls}>
@@ -352,18 +358,16 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
                           return (
                             <div
                               key={qNum}
-                              className={`flex items-center justify-between border-b border-slate-200 ${
-                                omrCount === 200 ? 'omr-row-200 py-0.5' : 'py-1'
-                              }`}
+                              className={`flex items-center justify-between border-b border-slate-200 ${rowCls}`}
                             >
                               <span
                                 className={`font-mono font-bold tabular-nums ${
-                                  omrCount === 200 ? 'w-6 text-[9px]' : 'w-7 text-[11px]'
+                                  omrCount === 200 ? 'omr-num-200 w-6 text-[9px]' : 'w-7 text-[11px]'
                                 }`}
                               >
                                 {qNum}.
                               </span>
-                              <div className="flex items-center gap-1">
+                              <div className="omr-bubbles-wrap flex items-center gap-1">
                                 {BUBBLE_LABELS.map((b) => (
                                   <span
                                     key={b}
@@ -384,7 +388,7 @@ export default function ResourcesView({ initialSubTab = 'routines' }) {
             })()}
 
             {/* Compact Footer */}
-            <div className="mt-2.5 flex items-center justify-between border-t border-slate-400 px-3 pt-1.5 text-[9px] font-semibold text-slate-600">
+            <div className="omr-footer mt-2.5 flex items-center justify-between border-t border-slate-400 px-3 pt-1.5 text-[9px] font-semibold text-slate-600">
               <span>প্রস্তুতি লাইভ — live-prep (A4 One-Page OMR)</span>
               <span>পরীক্ষার্থীর স্বাক্ষর: ___________________</span>
             </div>

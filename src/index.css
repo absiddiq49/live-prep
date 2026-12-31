@@ -189,7 +189,7 @@
   animation: splash-bar 1.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Print styles for exact 1-page A4 Printable OMR Sheet */
+/* Print styles for exact 1-page A4 Printable OMR Sheet (zero clipping) */
 @media print {
   @page {
     size: A4 portrait;
@@ -198,12 +198,13 @@
 
   html,
   body {
-    width: 210mm !important;
+    width: auto !important;
     height: auto !important;
     background: #ffffff !important;
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -223,22 +224,48 @@
 
   .omr-page-wrapper {
     max-width: 100% !important;
+    width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
   .omr-print-area {
+    box-sizing: border-box !important;
     box-shadow: none !important;
-    border: 1.5px solid #000000 !important;
+    border: 1.25px solid #000000 !important;
     border-radius: 0 !important;
-    margin: 0 auto !important;
-    padding: 4mm 5mm !important;
+    margin: 0 !important;
+    padding: 3.5mm 4.5mm !important;
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 284mm !important;
-    overflow: hidden !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  .omr-header {
+    margin-bottom: 2mm !important;
+    padding-bottom: 1.5mm !important;
+  }
+
+  .omr-header h2 {
+    font-size: 11pt !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .omr-header p {
+    font-size: 7pt !important;
+    line-height: 1.2 !important;
+    margin: 0.5mm 0 0 0 !important;
+  }
+
+  .omr-footer {
+    margin-top: 2mm !important;
+    padding-top: 1.2mm !important;
+    font-size: 7pt !important;
   }
 
   .omr-grid-50 {
@@ -250,38 +277,61 @@
   .omr-grid-100 {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 0 4mm !important;
+    gap: 0 3.5mm !important;
   }
 
   .omr-grid-200 {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 0 2.5mm !important;
+    gap: 0 2.2mm !important;
   }
 
-  .omr-row-200 {
-    padding: 0.7mm 0 !important;
+  .omr-row-50 {
+    padding: 1.35mm 0 !important;
     border-bottom: 0.5px solid #cbd5e1 !important;
   }
 
-  .omr-bubble-200 {
-    width: 3.9mm !important;
-    height: 3.9mm !important;
-    font-size: 6.2pt !important;
+  .omr-row-100 {
+    padding: 1.25mm 0 !important;
+    border-bottom: 0.5px solid #cbd5e1 !important;
+  }
+
+  .omr-row-200 {
+    padding: 0.45mm 0 !important;
+    border-bottom: 0.4px solid #cbd5e1 !important;
     line-height: 1 !important;
+  }
+
+  .omr-num-200 {
+    width: 5.5mm !important;
+    font-size: 6pt !important;
+    line-height: 1 !important;
+  }
+
+  .omr-bubble-200 {
+    width: 3.4mm !important;
+    height: 3.4mm !important;
+    font-size: 5.5pt !important;
+    line-height: 1 !important;
+    border-width: 0.6px !important;
   }
 
   .omr-bubble-100 {
-    width: 4.8mm !important;
-    height: 4.8mm !important;
-    font-size: 7.5pt !important;
+    width: 4.5mm !important;
+    height: 4.5mm !important;
+    font-size: 7pt !important;
     line-height: 1 !important;
+    border-width: 0.7px !important;
   }
 
   .omr-bubble-50 {
-    width: 5.5mm !important;
-    height: 5.5mm !important;
-    font-size: 8.5pt !important;
+    width: 5.2mm !important;
+    height: 5.2mm !important;
+    font-size: 8pt !important;
     line-height: 1 !important;
+  }
+
+  .omr-bubbles-wrap {
+    gap: 0.8mm !important;
   }
 }
