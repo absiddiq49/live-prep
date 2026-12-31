@@ -9,9 +9,9 @@ import {
   Copy,
   CheckCircle2,
   AlertCircle,
-  Smartphone,
 } from 'lucide-react';
 import { PACKAGES } from '../data/content';
+import MfsLogo from './MfsLogo';
 
 const CATEGORIES = [
   { id: 'ALL', label: 'সকল প্যাকেজ' },
@@ -21,63 +21,89 @@ const CATEGORIES = [
   { id: 'Primary', label: 'প্রাইমারি' },
 ];
 
-// Replace these personal Send Money numbers with your actual merchant/personal numbers
 const MFS_PROVIDERS = [
   {
     id: 'bkash',
     name: 'বিকাশ (bKash)',
     shortName: 'bKash',
-    number: '01700-000000',
-    rawNumber: '01700000000',
+    bnName: 'বিকাশ',
+    number: '01615-649989',
+    rawNumber: '01615649989',
     type: 'Personal (Send Money)',
     ussd: '*247#',
     accentBg: 'bg-[#E2136E]',
     accentText: 'text-[#E2136E]',
     accentBorder: 'border-[#E2136E]',
-    softBg: 'bg-pink-50 dark:bg-pink-950/30',
+    ringClass: 'ring-[#E2136E]/25',
+    softBg: 'bg-pink-50/80 dark:bg-pink-950/30',
     steps: [
       'bKash অ্যাপ খুলুন অথবা ডায়াল করুন *247#',
       '“Send Money” অপশন সিলেক্ট করুন',
-      'নিচের পার্সোনাল নম্বরে নির্ধারিত টাকা পাঠান',
-      'টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) নিচে দিন',
+      '01615-649989 নম্বরে নির্ধারিত টাকা পাঠান',
+      'প্রাপ্ত Transaction ID (TrxID) নিচে লিখে সাবমিট করুন',
     ],
   },
   {
     id: 'nagad',
     name: 'নগদ (Nagad)',
     shortName: 'Nagad',
-    number: '01700-000000',
-    rawNumber: '01700000000',
+    bnName: 'নগদ',
+    number: '01743-507177',
+    rawNumber: '01743507177',
     type: 'Personal (Send Money)',
     ussd: '*167#',
-    accentBg: 'bg-[#F6921E]',
+    accentBg: 'bg-gradient-to-r from-[#F97316] to-[#DC2626]',
     accentText: 'text-[#EA580C]',
-    accentBorder: 'border-[#F6921E]',
-    softBg: 'bg-orange-50 dark:bg-orange-950/30',
+    accentBorder: 'border-[#F97316]',
+    ringClass: 'ring-[#F97316]/25',
+    softBg: 'bg-orange-50/80 dark:bg-orange-950/30',
     steps: [
       'Nagad অ্যাপ খুলুন অথবা ডায়াল করুন *167#',
       '“Send Money” অপশন সিলেক্ট করুন',
-      'নিচের পার্সোনাল নম্বরে নির্ধারিত টাকা পাঠান',
-      'সফল হলে প্রাপ্ত TxnID নিচে লিখে সাবমিট করুন',
+      '01743-507177 নম্বরে নির্ধারিত টাকা পাঠান',
+      'প্রাপ্ত TxnID নিচে লিখে সাবমিট করুন',
     ],
   },
   {
     id: 'rocket',
     name: 'রকেট (Rocket)',
     shortName: 'Rocket',
-    number: '01700-000000-0',
-    rawNumber: '017000000000',
+    bnName: 'রকেট',
+    number: '01743-507177',
+    rawNumber: '01743507177',
     type: 'Personal (Send Money)',
     ussd: '*322#',
     accentBg: 'bg-[#8C3494]',
     accentText: 'text-[#8C3494] dark:text-purple-300',
     accentBorder: 'border-[#8C3494]',
-    softBg: 'bg-purple-50 dark:bg-purple-950/30',
+    ringClass: 'ring-[#8C3494]/25',
+    softBg: 'bg-purple-50/80 dark:bg-purple-950/30',
     steps: [
       'Rocket অ্যাপ খুলুন অথবা ডায়াল করুন *322#',
       '“Send Money” অপশন সিলেক্ট করুন',
-      'নিচের ১২ ডিজিটের পার্সোনাল নম্বরে টাকা পাঠান',
-      'সফল হলে প্রাপ্ত Transaction ID নিচে দিন',
+      '01743-507177 নম্বরে নির্ধারিত টাকা পাঠান',
+      'প্রাপ্ত Transaction ID নিচে লিখে সাবমিট করুন',
+    ],
+  },
+  {
+    id: 'upay',
+    name: 'উপায় (Upay)',
+    shortName: 'Upay',
+    bnName: 'উপায়',
+    number: '01743-507177',
+    rawNumber: '01743507177',
+    type: 'Personal (Send Money)',
+    ussd: '*268#',
+    accentBg: 'bg-[#0066B3]',
+    accentText: 'text-[#0066B3] dark:text-sky-300',
+    accentBorder: 'border-[#0066B3]',
+    ringClass: 'ring-[#0066B3]/25',
+    softBg: 'bg-sky-50/80 dark:bg-sky-950/30',
+    steps: [
+      'Upay অ্যাপ খুলুন অথবা ডায়াল করুন *268#',
+      '“Send Money” অপশন সিলেক্ট করুন',
+      '01743-507177 নম্বরে নির্ধারিত টাকা পাঠান',
+      'প্রাপ্ত Transaction ID নিচে লিখে সাবমিট করুন',
     ],
   },
 ];
@@ -100,8 +126,9 @@ export default function PackagesView() {
   const visible = PACKAGES.filter((p) => (cat === 'ALL' ? true : p.category === cat));
   const activeProvider = MFS_PROVIDERS.find((m) => m.id === providerId) || MFS_PROVIDERS[0];
 
-  const openCheckout = (pkg) => {
+  const openCheckout = (pkg, initialProvider) => {
     setSelectedPkg(pkg);
+    if (initialProvider) setProviderId(initialProvider);
     setError('');
     setSubmittedOrder(null);
     setSenderNumber('');
@@ -155,6 +182,7 @@ export default function PackagesView() {
       pkgName: selectedPkg.name,
       amount: selectedPkg.price,
       method: activeProvider.name,
+      paidTo: activeProvider.number,
       sender: senderNumber.trim(),
       trxId: trxId.trim().toUpperCase(),
       time: new Date().toLocaleString('bn-BD'),
@@ -178,14 +206,25 @@ export default function PackagesView() {
           আপনার প্রস্তুতির জন্য সেরা প্যাকেজ
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          ভিডিও ক্লাস ও লিখিত মূল্যায়ন স্পষ্টভাবে চিহ্নিত · bKash, Nagad ও Rocket (Send Money) সমর্থিত
+          সহজ ও দ্রুত পেমেন্ট — bKash, Nagad, Rocket এবং Upay (Send Money)
         </p>
 
-        {/* Payment Methods Strip */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-          <span className="rounded-full bg-[#E2136E] px-3 py-1 text-white shadow-sm">bKash Send Money</span>
-          <span className="rounded-full bg-[#F6921E] px-3 py-1 text-white shadow-sm">Nagad Send Money</span>
-          <span className="rounded-full bg-[#8C3494] px-3 py-1 text-white shadow-sm">Rocket Send Money</span>
+        {/* Professional MFS Brand Strip */}
+        <div className="mx-auto mt-5 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {MFS_PROVIDERS.map((m) => (
+            <div
+              key={m.id}
+              className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left shadow-sm dark:border-slate-800 dark:bg-slate-900"
+            >
+              <MfsLogo id={m.id} className="h-8 w-8 shrink-0" />
+              <div className="min-w-0">
+                <p className="truncate text-xs font-extrabold text-slate-900 dark:text-white">{m.shortName}</p>
+                <p className="truncate font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                  {m.number}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -272,16 +311,32 @@ export default function PackagesView() {
               </ul>
             </div>
 
-            <button
-              onClick={() => openCheckout(pkg)}
-              className={`mt-6 w-full rounded-xl py-2.5 text-sm font-bold transition ${
-                pkg.popular
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md hover:brightness-110'
-                  : 'bg-slate-900 text-white hover:bg-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600'
-              }`}
-            >
-              {pkg.price === 0 ? 'ফ্রি শুরু করুন' : 'Send Money দিয়ে এনরোল করুন'}
-            </button>
+            <div className="mt-6 space-y-2.5">
+              <button
+                onClick={() => openCheckout(pkg)}
+                className={`w-full rounded-xl py-2.5 text-sm font-bold transition ${
+                  pkg.popular
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md hover:brightness-110'
+                    : 'bg-slate-900 text-white hover:bg-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600'
+                }`}
+              >
+                {pkg.price === 0 ? 'ফ্রি শুরু করুন' : 'এনরোল করুন'}
+              </button>
+              {pkg.price > 0 && (
+                <div className="flex items-center justify-center gap-2 pt-0.5">
+                  {MFS_PROVIDERS.map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => openCheckout(pkg, m.id)}
+                      title={`${m.name} দিয়ে Send Money করুন`}
+                      className="rounded-lg transition hover:scale-110 focus:outline-none"
+                    >
+                      <MfsLogo id={m.id} className="h-6 w-6 rounded-md shadow-sm" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         ))}
       </div>
@@ -293,14 +348,14 @@ export default function PackagesView() {
           onClick={closeCheckout}
         >
           <div
-            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div className="sticky top-0 z-10 flex items-start justify-between gap-2 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
-                  নিরাপদ পেমেন্ট (Send Money)
+                <p className="text-[11px] font-bold uppercase tracking-wide text-blue-600 dark:text-blue-400">
+                  মোবাইল ব্যাংকিং · Send Money
                 </p>
                 <h3 className="text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">
                   {selectedPkg.name}
@@ -323,7 +378,7 @@ export default function PackagesView() {
                   </div>
                   <div>
                     <h4 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                      {submittedOrder.amount === 0 ? 'ফ্রি ট্রায়াল অ্যাক্টিভ!' : 'পেমেন্ট তথ্য জমা হয়েছে!'}
+                      {submittedOrder.amount === 0 ? 'ফ্রি ট্রায়াল অ্যাক্টিভ!' : 'পেমেন্ট রিকোয়েস্ট গৃহীত হয়েছে!'}
                     </h4>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                       {submittedOrder.amount === 0
@@ -337,7 +392,8 @@ export default function PackagesView() {
                     <p><strong>পরিমাণ:</strong> ৳{submittedOrder.amount}</p>
                     {submittedOrder.amount > 0 && (
                       <>
-                        <p><strong>প্রেরক নম্বর:</strong> {submittedOrder.sender}</p>
+                        <p><strong>প্রাপক নম্বর:</strong> <span className="font-mono">{submittedOrder.paidTo}</span></p>
+                        <p><strong>প্রেরক নম্বর:</strong> <span className="font-mono">{submittedOrder.sender}</span></p>
                         <p><strong>TrxID:</strong> <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{submittedOrder.trxId}</span></p>
                       </>
                     )}
@@ -368,8 +424,8 @@ export default function PackagesView() {
               ) : (
                 <form onSubmit={handleSubmitOrder} className="space-y-4">
                   {/* Total Payable */}
-                  <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-3 dark:bg-slate-800">
-                    <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-slate-100 to-blue-50 px-4 py-3 dark:from-slate-800 dark:to-blue-950/40">
+                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                       মোট প্রদেয় ({selectedPkg.duration})
                     </span>
                     <span className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">
@@ -377,12 +433,12 @@ export default function PackagesView() {
                     </span>
                   </div>
 
-                  {/* Provider Tabs: bKash / Nagad / Rocket */}
+                  {/* 4 Branded Provider Selector Buttons */}
                   <div>
-                    <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-400">
-                      পেমেন্ট মাধ্যম বেছে নিন:
+                    <p className="mb-2.5 text-xs font-bold text-slate-600 dark:text-slate-400">
+                      পেমেন্ট মাধ্যম সিলেক্ট করুন:
                     </p>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                       {MFS_PROVIDERS.map((m) => {
                         const active = m.id === providerId;
                         return (
@@ -393,14 +449,24 @@ export default function PackagesView() {
                               setProviderId(m.id);
                               setCopied(false);
                             }}
-                            className={`flex flex-col items-center justify-center rounded-xl border-2 px-2 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+                            className={`relative flex flex-col items-center justify-center rounded-xl border-2 px-2 py-3 transition-all ${
                               active
-                                ? `${m.accentBg} ${m.accentBorder} text-white shadow-md`
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                                ? `${m.accentBorder} ${m.softBg} ring-4 ${m.ringClass} shadow-sm`
+                                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:hover:border-slate-600'
                             }`}
                           >
-                            <Smartphone className="mb-1 h-4 w-4" />
-                            <span>{m.shortName}</span>
+                            {active && (
+                              <span className={`absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full ${m.accentBg} text-white`}>
+                                <Check className="h-2.5 w-2.5 stroke-[3]" />
+                              </span>
+                            )}
+                            <MfsLogo id={m.id} className="h-10 w-10 shadow-sm" />
+                            <span className="mt-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
+                              {m.shortName}
+                            </span>
+                            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                              {m.bnName}
+                            </span>
                           </button>
                         );
                       })}
@@ -408,27 +474,30 @@ export default function PackagesView() {
                   </div>
 
                   {/* Send Money Number Card */}
-                  <div className={`rounded-xl border p-4 ${activeProvider.softBg} ${activeProvider.accentBorder}/40`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className={`text-xs font-bold ${activeProvider.accentText}`}>
-                          {activeProvider.name} · {activeProvider.type}
-                        </p>
-                        <p className="mt-1 font-mono text-xl font-extrabold tracking-wide text-slate-900 dark:text-white">
-                          {activeProvider.number}
-                        </p>
+                  <div className={`rounded-xl border-2 p-4 ${activeProvider.softBg} ${activeProvider.accentBorder}/40`}>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <MfsLogo id={activeProvider.id} className="h-11 w-11 shrink-0 shadow-sm" />
+                        <div>
+                          <p className={`text-xs font-bold ${activeProvider.accentText}`}>
+                            {activeProvider.name} · {activeProvider.type}
+                          </p>
+                          <p className="mt-0.5 font-mono text-xl font-extrabold tracking-wide text-slate-900 dark:text-white">
+                            {activeProvider.number}
+                          </p>
+                        </div>
                       </div>
                       <button
                         type="button"
                         onClick={copyNumber}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white transition ${activeProvider.accentBg} hover:brightness-110`}
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white shadow-sm transition ${activeProvider.accentBg} hover:brightness-110`}
                       >
                         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                        {copied ? 'কপি হয়েছে' : 'নম্বর কপি'}
+                        {copied ? 'কপি হয়েছে!' : 'নম্বর কপি'}
                       </button>
                     </div>
 
-                    <ol className="mt-3 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    <ol className="mt-3 list-decimal space-y-1 border-t border-slate-200/70 pt-3 pl-4 text-xs leading-relaxed text-slate-700 dark:border-slate-700/70 dark:text-slate-300">
                       {activeProvider.steps.map((st, idx) => (
                         <li key={idx}>{st}</li>
                       ))}
@@ -473,15 +542,16 @@ export default function PackagesView() {
                   <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     <span>
-                      নোট: এটি ম্যানুয়াল Send Money ভেরিফিকেশন ডেমো ফ্লো। প্রোডাকশনে `MFS_PROVIDERS`-এ আপনার আসল নম্বর বসিয়ে সার্ভার/বিকাশ মার্চেন্ট API যুক্ত করে নিলেই হবে।
+                      টাকা পাঠানোর পর সঠিক TrxID দিন। যাচাইয়ের জন্য আপনার তথ্য নিরাপদে সংরক্ষিত থাকে।
                     </span>
                   </p>
 
                   <button
                     type="submit"
-                    className={`w-full rounded-xl py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110 ${activeProvider.accentBg}`}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110 ${activeProvider.accentBg}`}
                   >
-                    ৳{selectedPkg.price} Send Money নিশ্চিত করুন
+                    <MfsLogo id={activeProvider.id} className="h-5 w-5 rounded" />
+                    ৳{selectedPkg.price} {activeProvider.shortName} Send Money নিশ্চিত করুন
                   </button>
                 </form>
               )}
