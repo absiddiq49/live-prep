@@ -334,4 +334,11 @@
   .omr-bubbles-wrap {
     gap: 0.8mm !important;
   }
+
+  .suggestion-print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 4mm !important;
+    max-width: 100% !important;
+  }
 }

@@ -13,6 +13,14 @@ import {
   RotateCcw,
   Layers,
   Award,
+  Lock,
+  Download,
+  Copy,
+  Check,
+  X,
+  AlertCircle,
+  Sparkles,
+  Printer,
 } from 'lucide-react';
 import {
   POLICE_TRACKS,
@@ -22,16 +30,104 @@ import {
   BP_FORMS,
   POLICE_CHECKLIST,
 } from '../data/police';
+import MfsLogo from './MfsLogo';
 
 const LAW_FILTERS = ['সব', 'CrPC ১৮৯৮', 'Penal Code ১৮৬০', 'PRB ১৯৪৩', 'Evidence Act ১৮৭২', 'বিশেষ আইন'];
 const YEAR_FILTERS = ['সব', '২০২৫', '২০২৪', '২০২৩', '২০২২', '২০২১', '২০২০', '২০১৯'];
 const RANK_FILTERS = ['সব', 'Constable → ASI', 'ASI → SI', 'SI → Inspector'];
 const OPT_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
 
+const POLICE_PLANS = [
+  {
+    id: 'police-exam-49',
+    name: 'পুলিশ পদোন্নতি ১০টি MCQ পরীক্ষা প্যাক',
+    price: 49,
+    badge: '৳৪৯ প্যাক',
+    desc: '২০১৯–২০২৫ প্যাটার্নের বিগত সকল প্রশ্নের ওপর ১০টি ফুল টাইমড MCQ পরীক্ষা দেওয়ার সুযোগ।',
+    features: ['১০টি টাইমড MCQ মডেল টেস্ট ক্রেডিট', 'তাৎক্ষণিক ফলাফল ও ৫০% পাস বেঞ্চমার্ক', 'ভুল উত্তরের রেফারেন্সসহ পূর্ণ ব্যাখ্যা'],
+  },
+  {
+    id: 'police-pdf-99',
+    name: 'পুলিশ পদোন্নতি সুপার কমন সাজেশন PDF',
+    price: 99,
+    badge: '৳৯৯ সাজেশন',
+    desc: 'বিগত সকল পরীক্ষা ও সবচেয়ে কমন প্রশ্ন, PRB, CrPC, বিপি ফর্ম ও ড্রাফটিং নিয়ে পূর্ণাঙ্গ PDF সাজেশন।',
+    features: ['সম্পূর্ণ A4 PDF ডাউনলোড ও প্রিন্ট সুবিধা', '২৬টি গুরুত্বপূর্ণ ধারা + ৮টি বিপি ফর্ম', '২০টি কমন MCQ উত্তর-ব্যাখ্যা ও ৪টি ড্রাফটিং নমুনা'],
+  },
+];
+
+const MFS_PROVIDERS = [
+  {
+    id: 'bkash',
+    name: 'বিকাশ (bKash)',
+    bnName: 'বিকাশ',
+    shortName: 'bKash',
+    number: '01615-649989',
+    rawNumber: '01615649989',
+    ussd: '*247#',
+    accentBg: 'bg-[#E2136E]',
+    accentText: 'text-[#E2136E]',
+    accentBorder: 'border-[#E2136E]',
+    softBg: 'bg-pink-50/80 dark:bg-pink-950/30',
+  },
+  {
+    id: 'nagad',
+    name: 'নগদ (Nagad)',
+    bnName: 'নগদ',
+    shortName: 'Nagad',
+    number: '01743-507177',
+    rawNumber: '01743507177',
+    ussd: '*167#',
+    accentBg: 'bg-gradient-to-r from-[#F97316] to-[#DC2626]',
+    accentText: 'text-[#EA580C]',
+    accentBorder: 'border-[#F97316]',
+    softBg: 'bg-orange-50/80 dark:bg-orange-950/30',
+  },
+  {
+    id: 'rocket',
+    name: 'রকেট (Rocket)',
+    bnName: 'রকেট',
+    shortName: 'Rocket',
+    number: '01743-507177',
+    rawNumber: '01743507177',
+    ussd: '*322#',
+    accentBg: 'bg-[#8C3494]',
+    accentText: 'text-[#8C3494] dark:text-purple-300',
+    accentBorder: 'border-[#8C3494]',
+    softBg: 'bg-purple-50/80 dark:bg-purple-950/30',
+  },
+  {
+    id: 'upay',
+    name: 'উপায় (Upay)',
+    bnName: 'উপায়',
+    shortName: 'Upay',
+    number: '01743-507177',
+    rawNumber: '01743507177',
+    ussd: '*268#',
+    accentBg: 'bg-[#0066B3]',
+    accentText: 'text-[#0066B3] dark:text-sky-300',
+    accentBorder: 'border-[#0066B3]',
+    softBg: 'bg-sky-50/80 dark:bg-sky-950/30',
+  },
+];
+
 function fmtTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function isValidBdPhone(phone) {
+  return /^01[3-9]\d{8,9}$/.test(phone.replace(/[^0-9]/g, ''));
+}
+
+function loadAccess() {
+  try {
+    const raw = localStorage.getItem('liveprep_police_access');
+    return raw ? JSON.parse(raw) : { remainingExams: 1, examPackActive: false, pdfUnlocked: false };
+  } catch {
+    return { remainingExams: 1, examPackActive: false, pdfUnlocked: false };
+  }
 }
 
 export default function PoliceView() {
@@ -42,6 +138,17 @@ export default function PoliceView() {
   const [query, setQuery] = useState('');
   const [revealed, setRevealed] = useState({});
   const [picked, setPicked] = useState({});
+
+  // Subscription access persisted in localStorage
+  const [access, setAccess] = useState(() => loadAccess());
+  const [checkoutPlan, setCheckoutPlan] = useState(null);
+  const [providerId, setProviderId] = useState('bkash');
+  const [copied, setCopied] = useState(false);
+  const [senderNumber, setSenderNumber] = useState('');
+  const [trxId, setTrxId] = useState('');
+  const [payError, setPayError] = useState('');
+  const [paySuccess, setPaySuccess] = useState('');
+  const [showSuggestionPdf, setShowSuggestionPdf] = useState(false);
 
   // Study Checklist persisted in localStorage
   const [checked, setChecked] = useState(() => {
@@ -60,6 +167,14 @@ export default function PoliceView() {
     }
   }, [checked]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('liveprep_police_access', JSON.stringify(access));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [access]);
+
   // Interactive Timed Exam Mode State
   const [examActive, setExamActive] = useState(false);
   const [examSubmitted, setExamSubmitted] = useState(false);
@@ -74,12 +189,15 @@ export default function PoliceView() {
   useEffect(() => {
     if (!examActive || examSubmitted) return;
     if (examTime <= 0) {
-      setExamSubmitted(true);
+      finishExam();
       return;
     }
     const timer = setInterval(() => setExamTime((t) => t - 1), 1000);
     return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [examActive, examSubmitted, examTime]);
+
+  const activeProvider = MFS_PROVIDERS.find((m) => m.id === providerId) || MFS_PROVIDERS[0];
 
   const filteredSections = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -106,7 +224,76 @@ export default function PoliceView() {
     });
   }, [yearFilter, rankFilter]);
 
+  const openPlanCheckout = (plan) => {
+    setCheckoutPlan(plan);
+    setPayError('');
+    setPaySuccess('');
+    setSenderNumber('');
+    setTrxId('');
+    setCopied(false);
+  };
+
+  const copyNumber = async () => {
+    try {
+      await navigator.clipboard.writeText(activeProvider.rawNumber);
+    } catch {
+      // Fallback
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const handleCheckoutSubmit = (e) => {
+    e.preventDefault();
+    if (!checkoutPlan) return;
+    if (!isValidBdPhone(senderNumber)) {
+      setPayError('সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)');
+      return;
+    }
+    if (trxId.trim().length < 6) {
+      setPayError('সঠিক Transaction ID (TrxID) লিখুন (কমপক্ষে ৬ অক্ষর)');
+      return;
+    }
+
+    const order = {
+      id: `pol-ord-${Date.now()}`,
+      pkgName: checkoutPlan.name,
+      amount: checkoutPlan.price,
+      method: activeProvider.name,
+      providerId: activeProvider.id,
+      paidTo: activeProvider.number,
+      sender: senderNumber.trim(),
+      trxId: trxId.trim().toUpperCase(),
+      time: new Date().toLocaleString('bn-BD'),
+      status: 'Pending',
+    };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem('liveprep_orders') || '[]');
+      localStorage.setItem('liveprep_orders', JSON.stringify([order, ...existing].slice(0, 30)));
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (checkoutPlan.id === 'police-exam-49') {
+      setAccess((prev) => ({
+        ...prev,
+        examPackActive: true,
+        remainingExams: prev.remainingExams + 10,
+      }));
+      setPaySuccess('অভিনন্দন! ১০টি পরীক্ষার ক্রেডিট যুক্ত হয়েছে এবং অ্যাডমিন প্যানেলে TrxID জমা হয়েছে।');
+    } else {
+      setAccess((prev) => ({ ...prev, pdfUnlocked: true }));
+      setPaySuccess('অভিনন্দন! সুপার কমন সাজেশন PDF আনলক হয়েছে এবং অ্যাডমিন প্যানেলে TrxID জমা হয়েছে।');
+    }
+    setPayError('');
+  };
+
   const startPoliceExam = () => {
+    if (access.remainingExams <= 0) {
+      openPlanCheckout(POLICE_PLANS[0]);
+      return;
+    }
     const pool = filteredMcqs.length >= 4 ? filteredMcqs : POLICE_MCQS;
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     setExamQuestions(shuffled);
@@ -114,6 +301,12 @@ export default function PoliceView() {
     setExamTime(shuffled.length * 30);
     setExamSubmitted(false);
     setExamActive(true);
+  };
+
+  const finishExam = () => {
+    if (examSubmitted) return;
+    setExamSubmitted(true);
+    setAccess((prev) => ({ ...prev, remainingExams: Math.max(0, prev.remainingExams - 1) }));
   };
 
   const examScore = useMemo(() => {
@@ -135,6 +328,100 @@ export default function PoliceView() {
 
   const currentCard = POLICE_SECTIONS[cardIdx % POLICE_SECTIONS.length];
 
+  // Printable Full Suggestion PDF View
+  if (showSuggestionPdf) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+        <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <button
+            onClick={() => setShowSuggestionPdf(false)}
+            className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+          >
+            ← ফিরে যান
+          </button>
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
+          >
+            <Printer className="h-4 w-4" /> PDF ডাউনলোড / প্রিন্ট করুন
+          </button>
+        </div>
+
+        <article className="suggestion-print-area space-y-6 rounded-2xl border border-slate-300 bg-white p-6 text-slate-900 shadow-sm sm:p-8">
+          <header className="border-b-2 border-slate-900 pb-4 text-center">
+            <h1 className="text-2xl font-bold">
+              প্রস্তুতি লাইভ (LivePrep BD) — পুলিশ পদোন্নতি সুপার কমন সাজেশন
+            </h1>
+            <p className="mt-1 text-xs text-slate-600">
+              কনস্টেবল → এএসআই · এএসআই → এসআই · এসআই → ইন্সপেক্টর | PRB, CrPC, Penal Code, Evidence Act ও বিগত ২০১৯–২০২৫ প্যাটার্ন
+            </p>
+          </header>
+
+          <section>
+            <h2 className="mb-2 border-b border-slate-300 pb-1 text-base font-bold">
+              ১. গুরুত্বপূর্ণ বিপি (BP) ফর্ম তালিকা
+            </h2>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              {BP_FORMS.map((f) => (
+                <div key={f.form} className="rounded border border-slate-200 p-2">
+                  <strong>{f.form}</strong>: {f.title} <span className="text-slate-500">({f.prb})</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="mb-2 border-b border-slate-300 pb-1 text-base font-bold">
+              ২. সবচেয়ে কমন ধারা ও প্রবিধানসমূহ ({POLICE_SECTIONS.length}টি)
+            </h2>
+            <div className="space-y-1.5 text-xs">
+              {POLICE_SECTIONS.map((s, i) => (
+                <div key={i} className="border-b border-slate-100 pb-1">
+                  <strong>{s.law} — {s.ref} ({s.title}):</strong> {s.note}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="mb-2 border-b border-slate-300 pb-1 text-base font-bold">
+              ৩. বিগত প্যাটার্নের ২০টি সুপার কমন MCQ (উত্তর ও ব্যাখ্যাসহ)
+            </h2>
+            <div className="space-y-2.5 text-xs">
+              {POLICE_MCQS.map((q, i) => (
+                <div key={q.id} className="rounded border border-slate-200 p-2.5">
+                  <p className="font-bold">
+                    {i + 1}. {q.question} <span className="text-slate-500">[{q.year} · {q.rank}]</span>
+                  </p>
+                  <p className="mt-1 font-semibold text-emerald-800">
+                    সঠিক উত্তর: {OPT_LABELS[q.answer]}) {q.options[q.answer]}
+                  </p>
+                  <p className="mt-0.5 text-slate-600">{q.explanation}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="mb-2 border-b border-slate-300 pb-1 text-base font-bold">
+              ৪. ব্যবহারিক ড্রাফটিং শর্টকাট (GD, FIR, CD, সুরতহাল)
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 text-xs">
+              {DRAFTING_GUIDES.map((g) => (
+                <div key={g.id} className="rounded border border-slate-200 p-2.5">
+                  <p className="font-bold">{g.title} ({g.form})</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-700">
+                    {g.points.map((pt, j) => <li key={j}>{pt}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        </article>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       {/* Hero Banner */}
@@ -143,14 +430,88 @@ export default function PoliceView() {
           <Shield className="h-3.5 w-3.5" /> বাংলাদেশ পুলিশ বিভাগীয় পদোন্নতি প্রস্তুতি
         </div>
         <h1 className="mt-3 text-2xl font-bold leading-snug sm:text-3xl">
-          পুলিশ পদোন্নতি — বিগত প্রশ্ন, MCQ পরীক্ষা ও PRB গাইড
+          পুলিশ পদোন্নতি — বিগত প্রশ্ন, MCQ পরীক্ষা ও সাজেশন PDF
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200">
-          ২০১৯–২০২৫ সালের প্রচলিত বিভাগীয় পরীক্ষার প্যাটার্নভিত্তিক ২০+ আইন MCQ, লাইভ টাইমড পরীক্ষা, বিপি ফর্ম চিট শিট, ফ্ল্যাশকার্ড রিভিশন এবং GD/FIR/CD ড্রাফটিং — সব এক জায়গায়।
+          ২০১৯–২০২৫ সালের প্রচলিত বিভাগীয় পরীক্ষার প্যাটার্নভিত্তিক ২০+ আইন MCQ, লাইভ টাইমড পরীক্ষা, বিপি ফর্ম চিট শিট, ফ্ল্যাশকার্ড রিভিশন এবং ডাউনলোডযোগ্য সুপার কমন সাজেশন PDF।
         </p>
         <p className="mt-3 text-[11px] text-amber-200/80">
           * চূড়ান্ত নম্বর বণ্টন ও পরীক্ষার তারিখ পুলিশ সদর দপ্তর (PHQ)-এর সর্বশেষ বিজ্ঞপ্তি অনুযায়ী অনুসরণীয়।
         </p>
+      </div>
+
+      {/* Dedicated Police Subscriptions Strip (৳49 & ৳99) */}
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* ৳49 Exam Pack */}
+        <div className="flex flex-col justify-between rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50/80 to-white p-5 shadow-sm dark:border-blue-900/60 dark:from-blue-950/30 dark:to-slate-900">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                <Sparkles className="h-3 w-3" /> {POLICE_PLANS[0].badge}
+              </span>
+              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                বাকি পরীক্ষা: {access.remainingExams}টি
+              </span>
+            </div>
+            <h2 className="mt-2.5 text-lg font-bold text-slate-900 dark:text-white">
+              {POLICE_PLANS[0].name}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {POLICE_PLANS[0].desc}
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-2xl font-bold text-blue-700 dark:text-blue-400">৳৪৯</span>
+            <button
+              onClick={() => openPlanCheckout(POLICE_PLANS[0])}
+              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700 sm:text-sm"
+            >
+              {access.examPackActive ? '+ আরও ১০টি পরীক্ষা নিন' : '৳৪৯ দিয়ে আনলক করুন'}
+            </button>
+          </div>
+        </div>
+
+        {/* ৳99 Suggestion PDF Pack */}
+        <div className="flex flex-col justify-between rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 to-white p-5 shadow-sm dark:border-amber-800/60 dark:from-amber-950/25 dark:to-slate-900">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-slate-950">
+                <FileText className="h-3 w-3" /> {POLICE_PLANS[1].badge}
+              </span>
+              {access.pdfUnlocked ? (
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">✓ আনলক করা আছে</span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <Lock className="h-3 w-3" /> লক করা
+                </span>
+              )}
+            </div>
+            <h2 className="mt-2.5 text-lg font-bold text-slate-900 dark:text-white">
+              {POLICE_PLANS[1].name}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {POLICE_PLANS[1].desc}
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-2xl font-bold text-amber-700 dark:text-amber-400">৳৯৯</span>
+            {access.pdfUnlocked ? (
+              <button
+                onClick={() => setShowSuggestionPdf(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 sm:text-sm"
+              >
+                <Download className="h-4 w-4" /> সাজেশন PDF ডাউনলোড
+              </button>
+            ) : (
+              <button
+                onClick={() => openPlanCheckout(POLICE_PLANS[1])}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm hover:brightness-110 sm:text-sm"
+              >
+                <Lock className="h-3.5 w-3.5" /> ৳৯৯ দিয়ে PDF আনলক করুন
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -291,7 +652,7 @@ export default function PoliceView() {
                           {examScore.passed ? 'অভিনন্দন! আপনি উত্তীর্ণ হয়েছেন' : 'আরও অনুশীলন প্রয়োজন'}
                         </h3>
                         <p className="text-xs text-slate-600 dark:text-slate-300">
-                          সঠিক: {examScore.correct} · ভুল: {examScore.wrong} · বাকি: {examScore.skipped} · নির্ভুলতা: {examScore.pct}%
+                          সঠিক: {examScore.correct} · ভুল: {examScore.wrong} · বাকি: {examScore.skipped} · নির্ভুলতা: {examScore.pct}% · অবশিষ্ট পরীক্ষা: {access.remainingExams}টি
                         </p>
                       </div>
                     </div>
@@ -299,7 +660,7 @@ export default function PoliceView() {
                       onClick={startPoliceExam}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" /> আবার পরীক্ষা দিন
+                      <RotateCcw className="h-3.5 w-3.5" /> {access.remainingExams > 0 ? 'আবার পরীক্ষা দিন' : '৳৪৯ প্যাক নিন'}
                     </button>
                   </div>
                 </div>
@@ -352,7 +713,7 @@ export default function PoliceView() {
 
               {!examSubmitted && (
                 <button
-                  onClick={() => setExamSubmitted(true)}
+                  onClick={finishExam}
                   className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white hover:bg-emerald-700"
                 >
                   উত্তরপত্র সাবমিট করুন
@@ -369,14 +730,15 @@ export default function PoliceView() {
                       স্মৃতি ও প্রচলিত প্যাটার্নভিত্তিক প্রশ্নব্যাংক ({filteredMcqs.length}টি)
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      সাল ও পদবি নির্বাচন করে সরাসরি টাইমড MCQ পরীক্ষা দিন অথবা নিচে ব্যাখ্যাসহ পড়ুন
+                      বাকি পরীক্ষা ক্রেডিট: <strong>{access.remainingExams}টি</strong> (প্রথম ১টি ফ্রি · এরপর ৳৪৯-এ ১০টি পরীক্ষা)
                     </p>
                   </div>
                   <button
                     onClick={startPoliceExam}
                     className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 px-5 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-110"
                   >
-                    <Play className="h-4 w-4" /> টাইমড MCQ পরীক্ষা শুরু
+                    <Play className="h-4 w-4" />
+                    {access.remainingExams > 0 ? 'টাইমড MCQ পরীক্ষা শুরু' : '৳৪৯-এ ১০টি পরীক্ষা আনলক'}
                   </button>
                 </div>
 
@@ -473,7 +835,6 @@ export default function PoliceView() {
       {/* SECTIONS & BP FORMS CHEAT SHEET */}
       {tab === 'sections' && (
         <div className="space-y-6">
-          {/* Quick BP Forms Table */}
           <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 dark:border-amber-900/50 dark:bg-amber-950/20">
             <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-white">
               গুরুত্বপূর্ণ বিপি (BP) ফর্ম কুইক চিট শিট
@@ -544,7 +905,6 @@ export default function PoliceView() {
       {/* FLASHCARDS & DRAFTING */}
       {tab === 'drafting' && (
         <div className="space-y-6">
-          {/* Interactive Tap-to-Flip Flashcard */}
           <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 text-center dark:border-blue-900/50 dark:from-slate-900 dark:to-blue-950/30">
             <p className="text-xs font-bold text-blue-700 dark:text-blue-400">
               দ্রুত রিভিশন ফ্ল্যাশকার্ড ({(cardIdx % POLICE_SECTIONS.length) + 1}/{POLICE_SECTIONS.length})
@@ -592,7 +952,6 @@ export default function PoliceView() {
             </div>
           </div>
 
-          {/* Practical Drafting Templates */}
           <div className="grid gap-4 md:grid-cols-2">
             {DRAFTING_GUIDES.map((g) => (
               <div
@@ -613,6 +972,146 @@ export default function PoliceView() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Branded Send Money Checkout Modal for ৳49 / ৳99 Police Packs */}
+      {checkoutPlan && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-4"
+          onClick={() => setCheckoutPlan(null)}
+        >
+          <div
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+              <div>
+                <p className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                  মোবাইল ব্যাংকিং · Send Money
+                </p>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">{checkoutPlan.name}</h3>
+              </div>
+              <button onClick={() => setCheckoutPlan(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-5">
+              {paySuccess ? (
+                <div className="space-y-4 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
+                    <CheckCircle2 className="h-8 w-8" />
+                  </div>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">{paySuccess}</p>
+                  {checkoutPlan.id === 'police-pdf-99' ? (
+                    <button
+                      onClick={() => {
+                        setCheckoutPlan(null);
+                        setShowSuggestionPdf(true);
+                      }}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white hover:bg-emerald-700"
+                    >
+                      <Download className="h-4 w-4" /> এখনই সাজেশন PDF ডাউনলোড করুন
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setCheckoutPlan(null);
+                        setTab('mcq');
+                      }}
+                      className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700"
+                    >
+                      MCQ পরীক্ষা শুরু করুন
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+                  <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-3 dark:bg-slate-800">
+                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">মোট প্রদেয়</span>
+                    <span className="font-mono text-2xl font-bold text-blue-600 dark:text-blue-400">৳{checkoutPlan.price}</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {MFS_PROVIDERS.map((m) => {
+                      const active = m.id === providerId;
+                      return (
+                        <button
+                          type="button"
+                          key={m.id}
+                          onClick={() => {
+                            setProviderId(m.id);
+                            setCopied(false);
+                          }}
+                          className={`relative flex flex-col items-center rounded-xl border-2 p-2 transition ${
+                            active ? `${m.accentBorder} ${m.softBg}` : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
+                          }`}
+                        >
+                          {active && (
+                            <span className={`absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full ${m.accentBg} text-white`}>
+                              <Check className="h-2.5 w-2.5 stroke-[3]" />
+                            </span>
+                          )}
+                          <div className="flex h-8 w-full items-center justify-center rounded bg-white px-1 py-0.5">
+                            <MfsLogo id={m.id} className="max-h-6 w-full" />
+                          </div>
+                          <span className="mt-1 text-[10px] font-bold text-slate-800 dark:text-slate-200">{m.bnName}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 p-3.5 ${activeProvider.softBg} ${activeProvider.accentBorder}/40`}>
+                    <div>
+                      <p className={`text-xs font-bold ${activeProvider.accentText}`}>
+                        {activeProvider.name} · Personal Send Money ({activeProvider.ussd})
+                      </p>
+                      <p className="font-mono text-lg font-bold text-slate-900 dark:text-white">{activeProvider.number}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={copyNumber}
+                      className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white ${activeProvider.accentBg}`}
+                    >
+                      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? 'কপি হয়েছে' : 'কপি'}
+                    </button>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input
+                      type="tel"
+                      value={senderNumber}
+                      onChange={(e) => setSenderNumber(e.target.value)}
+                      placeholder="আপনার নম্বর (01XXXXXXXXX)"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    />
+                    <input
+                      type="text"
+                      value={trxId}
+                      onChange={(e) => setTrxId(e.target.value)}
+                      placeholder="TrxID (যেমন: 9X7A2B)"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-sm font-bold uppercase text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    />
+                  </div>
+
+                  {payError && (
+                    <p className="flex items-center gap-1.5 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+                      <AlertCircle className="h-4 w-4 shrink-0" /> {payError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className={`w-full rounded-xl py-3 text-sm font-bold text-white shadow-md hover:brightness-110 ${activeProvider.accentBg}`}
+                  >
+                    ৳{checkoutPlan.price} {activeProvider.bnName} Send Money নিশ্চিত করুন
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       )}
