@@ -209,20 +209,20 @@ export default function PackagesView() {
           সহজ ও দ্রুত পেমেন্ট — bKash, Nagad, Rocket এবং Upay (Send Money)
         </p>
 
-        {/* Professional MFS Brand Strip */}
-        <div className="mx-auto mt-5 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {/* Official MFS Brand Strip */}
+        <div className="mx-auto mt-5 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
           {MFS_PROVIDERS.map((m) => (
             <div
               key={m.id}
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white px-3 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900"
             >
-              <MfsLogo id={m.id} className="h-8 w-8 shrink-0" />
-              <div className="min-w-0">
-                <p className="truncate text-xs font-extrabold text-slate-900 dark:text-white">{m.shortName}</p>
-                <p className="truncate font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                  {m.number}
-                </p>
+              <div className="flex h-11 w-full items-center justify-center rounded-xl bg-white px-2.5 py-1.5 ring-1 ring-slate-100">
+                <MfsLogo id={m.id} className="max-h-8 w-full max-w-[100px]" />
               </div>
+              <p className="mt-2 font-mono text-[11px] font-bold tracking-tight text-slate-700 dark:text-slate-200">
+                {m.number}
+              </p>
+              <span className={`mt-0.5 text-[10px] font-bold ${m.accentText}`}>Send Money</span>
             </div>
           ))}
         </div>
@@ -323,15 +323,15 @@ export default function PackagesView() {
                 {pkg.price === 0 ? 'ফ্রি শুরু করুন' : 'এনরোল করুন'}
               </button>
               {pkg.price > 0 && (
-                <div className="flex items-center justify-center gap-2 pt-0.5">
+                <div className="grid grid-cols-4 gap-1.5 pt-1">
                   {MFS_PROVIDERS.map((m) => (
                     <button
                       key={m.id}
                       onClick={() => openCheckout(pkg, m.id)}
                       title={`${m.name} দিয়ে Send Money করুন`}
-                      className="rounded-lg transition hover:scale-110 focus:outline-none"
+                      className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-1.5 py-1 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-sm focus:outline-none"
                     >
-                      <MfsLogo id={m.id} className="h-6 w-6 rounded-md shadow-sm" />
+                      <MfsLogo id={m.id} className="max-h-6 w-full" />
                     </button>
                   ))}
                 </div>
@@ -433,7 +433,7 @@ export default function PackagesView() {
                     </span>
                   </div>
 
-                  {/* 4 Branded Provider Selector Buttons */}
+                  {/* 4 Official Branded Provider Selector Buttons */}
                   <div>
                     <p className="mb-2.5 text-xs font-bold text-slate-600 dark:text-slate-400">
                       পেমেন্ট মাধ্যম সিলেক্ট করুন:
@@ -449,23 +449,22 @@ export default function PackagesView() {
                               setProviderId(m.id);
                               setCopied(false);
                             }}
-                            className={`relative flex flex-col items-center justify-center rounded-xl border-2 px-2 py-3 transition-all ${
+                            className={`relative flex flex-col items-center justify-center rounded-xl border-2 px-2 py-2.5 transition-all ${
                               active
                                 ? `${m.accentBorder} ${m.softBg} ring-4 ${m.ringClass} shadow-sm`
-                                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:hover:border-slate-600'
+                                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/80 dark:hover:border-slate-600'
                             }`}
                           >
                             {active && (
-                              <span className={`absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full ${m.accentBg} text-white`}>
-                                <Check className="h-2.5 w-2.5 stroke-[3]" />
+                              <span className={`absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full ${m.accentBg} text-white shadow-sm ring-2 ring-white dark:ring-slate-900`}>
+                                <Check className="h-3 w-3 stroke-[3]" />
                               </span>
                             )}
-                            <MfsLogo id={m.id} className="h-10 w-10 shadow-sm" />
-                            <span className="mt-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                              {m.shortName}
-                            </span>
-                            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                              {m.bnName}
+                            <div className="flex h-10 w-full items-center justify-center rounded-lg bg-white px-2 py-1 ring-1 ring-slate-100">
+                              <MfsLogo id={m.id} className="max-h-7 w-full" />
+                            </div>
+                            <span className="mt-1.5 text-[11px] font-bold text-slate-800 dark:text-slate-200">
+                              {m.bnName} ({m.shortName})
                             </span>
                           </button>
                         );
@@ -477,7 +476,9 @@ export default function PackagesView() {
                   <div className={`rounded-xl border-2 p-4 ${activeProvider.softBg} ${activeProvider.accentBorder}/40`}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <MfsLogo id={activeProvider.id} className="h-11 w-11 shrink-0 shadow-sm" />
+                        <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-sm ring-1 ring-slate-200/80">
+                          <MfsLogo id={activeProvider.id} className="max-h-8 w-full" />
+                        </div>
                         <div>
                           <p className={`text-xs font-bold ${activeProvider.accentText}`}>
                             {activeProvider.name} · {activeProvider.type}
@@ -548,10 +549,12 @@ export default function PackagesView() {
 
                   <button
                     type="submit"
-                    className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110 ${activeProvider.accentBg}`}
+                    className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110 ${activeProvider.accentBg}`}
                   >
-                    <MfsLogo id={activeProvider.id} className="h-5 w-5 rounded" />
-                    ৳{selectedPkg.price} {activeProvider.shortName} Send Money নিশ্চিত করুন
+                    <span className="inline-flex h-6 w-12 items-center justify-center rounded-md bg-white px-1 py-0.5 shadow-xs">
+                      <MfsLogo id={activeProvider.id} className="max-h-4 w-full" />
+                    </span>
+                    <span>৳{selectedPkg.price} {activeProvider.bnName} Send Money নিশ্চিত করুন</span>
                   </button>
                 </form>
               )}
