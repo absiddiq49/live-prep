@@ -172,8 +172,18 @@ export default function App() {
             <div>
               <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">সহায়তা</h4>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-blue-600" /> 01700-000000 (ডেমো)</li>
-                <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-blue-600" /> support@liveprep-bd.example</li>
+                <li>
+                  <a href="tel:+8801743507177" className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400">
+                    <Phone className="h-4 w-4 text-blue-600" />
+                    <span className="font-mono">01743-507177</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400">
+                    <Mail className="h-4 w-4 text-blue-600" />
+                    <span>support@liveprep-bd.com</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -197,8 +207,18 @@ export default function App() {
               </button>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              প্রশ্ন, রুটিন, বয়স ক্যালকুলেটর বা নেগেটিভ মার্কিং নিয়ে যেকোনো সহায়তার জন্য <strong>Ctrl+K</strong> চেপে অনুসন্ধান করুন।
+              প্রশ্ন, রুটিন, বয়স ক্যালকুলেটর বা পেমেন্ট সংক্রান্ত যেকোনো সহায়তার জন্য সরাসরি যোগাযোগ করুন:
             </p>
+            <div className="mt-2.5 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-xs dark:bg-slate-800/70">
+              <a href="tel:+8801743507177" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-blue-600 dark:text-slate-200">
+                <Phone className="h-3.5 w-3.5 text-blue-600" />
+                <span className="font-mono">01743-507177</span>
+              </a>
+              <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-blue-600 dark:text-slate-200">
+                <Mail className="h-3.5 w-3.5 text-blue-600" />
+                <span>support@liveprep-bd.com</span>
+              </a>
+            </div>
             <button
               onClick={() => {
                 setSupportOpen(false);
