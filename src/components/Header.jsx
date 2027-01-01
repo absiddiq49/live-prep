@@ -47,7 +47,7 @@ export default function Header({
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090d16]/95">
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090d16]/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <button
