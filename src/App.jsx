@@ -38,6 +38,7 @@ export default function App() {
   const [activeView, setActiveView] = useState('home');
   const [resourceSubTab, setResourceSubTab] = useState('routines');
   const [archiveInitialExam, setArchiveInitialExam] = useState('ALL');
+  const [archiveInitialBcs, setArchiveInitialBcs] = useState('ALL');
   const [examPresetId, setExamPresetId] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -80,7 +81,10 @@ export default function App() {
   const handleNavigate = (view, subTab) => {
     if (view === 'resources' && subTab) setResourceSubTab(subTab);
     if (view === 'exam') setExamPresetId(null);
-    if (view === 'archive') setArchiveInitialExam('ALL');
+    if (view === 'archive') {
+      setArchiveInitialExam('ALL');
+      setArchiveInitialBcs('ALL');
+    }
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -91,8 +95,9 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleFilterArchive = (examId) => {
+  const handleFilterArchive = (examId, bcsBatch = 'ALL') => {
     setArchiveInitialExam(examId);
+    setArchiveInitialBcs(bcsBatch);
     setActiveView('archive');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -137,8 +142,10 @@ export default function App() {
         {activeView === 'archive' && (
           <ArchiveView
             initialExam={archiveInitialExam}
+            initialBcs={archiveInitialBcs}
             bookmarks={bookmarks}
             onToggleBookmark={toggleBookmark}
+            onStartExam={handleStartExam}
           />
         )}
         {activeView === 'resources' && <ResourcesView initialSubTab={resourceSubTab} />}

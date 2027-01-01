@@ -14,8 +14,9 @@ import {
   Briefcase,
   ShieldCheck,
   Clock,
+  GraduationCap,
 } from 'lucide-react';
-import { EXAM_TRACKS } from '../data/questions';
+import { BCS_BATCHES, EXAM_TRACKS } from '../data/questions';
 import { JOB_CIRCULARS, LEADERBOARD, RECENT_INFO, FAQS } from '../data/content';
 
 export default function HomeView({ onNavigate, onStartExam, onFilterArchive, completedCount }) {
@@ -232,6 +233,42 @@ export default function HomeView({ onNavigate, onStartExam, onFilterArchive, com
               </div>
             </button>
           ))}
+        </div>
+
+        {/* BCS-Wise Question Solution Quick Access */}
+        <div className="mt-6 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50 via-blue-50/70 to-white p-5 shadow-xs dark:border-indigo-900/50 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
+                <GraduationCap className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  প্রতি বিসিএস অনুযায়ী প্রশ্ন সমাধান (BCS-Wise Solution)
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  যেকোনো বিসিএস ব্যাচ নির্বাচন করে ব্যাখ্যাসহ প্রশ্নব্যাংক দেখুন অথবা মডেল টেস্ট দিন
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => onFilterArchive('BCS', 'ALL')}
+              className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              সকল বিসিএস দেখুন <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="mt-3.5 flex flex-wrap gap-2">
+            {BCS_BATCHES.map((batch) => (
+              <button
+                key={batch}
+                onClick={() => onFilterArchive('BCS', batch)}
+                className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 shadow-2xs transition hover:-translate-y-0.5 hover:bg-indigo-600 hover:text-white dark:border-indigo-800 dark:bg-slate-800 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white"
+              >
+                {batch}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

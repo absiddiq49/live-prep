@@ -24,6 +24,16 @@ function formatTime(sec) {
 }
 
 function buildQuestions(preset) {
+  if (preset.yearFilter) {
+    const exact = QUESTION_BANK.filter((q) => q.exam === preset.exam && q.year === preset.yearFilter);
+    return exact.slice(0, preset.questionCount);
+  }
+  if (preset.yearFilters && preset.yearFilters.length > 0) {
+    const exact = QUESTION_BANK.filter(
+      (q) => q.exam === preset.exam && preset.yearFilters.includes(q.year)
+    );
+    return exact.slice(0, preset.questionCount);
+  }
   if (preset.exam === 'ALL') return QUESTION_BANK.slice(0, preset.questionCount);
   const exact = QUESTION_BANK.filter((q) => q.exam === preset.exam);
   const others = QUESTION_BANK.filter((q) => q.exam !== preset.exam);
@@ -34,6 +44,7 @@ export default function ExamEngine({ initialPresetId, bookmarks, onToggleBookmar
   const [selectedPreset, setSelectedPreset] = useState(
     () => EXAM_PRESETS.find((p) => p.id === initialPresetId) || EXAM_PRESETS[0]
   );
+  const [lobbyTab, setLobbyTab] = useState('all');
   const [stage, setStage] = useState(initialPresetId ? 'running' : 'lobby');
   const [questions, setQuestions] = useState(() => buildQuestions(selectedPreset));
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -133,24 +144,52 @@ export default function ExamEngine({ initialPresetId, bookmarks, onToggleBookmar
 
   const answeredCount = useMemo(() => Object.keys(answers).length, [answers]);
 
+  const visiblePresets = useMemo(() => {
+    if (lobbyTab === 'bcs-wise') return EXAM_PRESETS.filter((p) => p.category === 'bcs-wise');
+    if (lobbyTab === 'general') return EXAM_PRESETS.filter((p) => p.category !== 'bcs-wise');
+    return EXAM_PRESETS;
+  }, [lobbyTab]);
+
   // Lobby
   if (stage === 'lobby') {
     return (
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div>
-          <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700 dark:bg-orange-900/40 dark:text-orange-300">
-            লগইন ছাড়াই উন্মুক্ত
-          </span>
-          <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
-            লাইভ ও ডেমো মডেল টেস্ট সেন্টার
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            টাইমার, রিয়েল নেগেটিভ মার্কিং, মেরিট পজিশন ও রেফারেন্সসহ ব্যাখ্যার সাথে নিজেকে যাচাই করুন
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700 dark:bg-orange-900/40 dark:text-orange-300">
+              লগইন ছাড়াই উন্মুক্ত
+            </span>
+            <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
+              লাইভ ও ডেমো মডেল টেস্ট সেন্টার
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              টাইমার, রিয়েল নেগেটিভ মার্কিং, মেরিট পজিশন ও রেফারেন্সসহ ব্যাখ্যার সাথে নিজেকে যাচাই করুন
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'all', label: `সকল টেস্ট (${EXAM_PRESETS.length})` },
+              { id: 'bcs-wise', label: 'বিসিএস-ভিত্তিক সমাধান' },
+              { id: 'general', label: 'ট্র্যাক মডেল টেস্ট' },
+            ].map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setLobbyTab(t.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  lobbyTab === t.id
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {EXAM_PRESETS.map((preset) => (
+          {visiblePresets.map((preset) => (
             <div
               key={preset.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
