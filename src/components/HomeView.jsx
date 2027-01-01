@@ -304,10 +304,10 @@ export default function HomeView({ onNavigate, onStartExam, onFilterArchive, com
               },
               {
                 icon: BookOpen,
-                title: 'ওয়েবে ফ্রি PDF ও ভিডিও',
-                desc: 'ডেস্কটপ বা কম স্টোরেজ ফোনেই ফ্রি নোটস ও ভিডিও চ্যাপ্টার প্রিভিউ পড়ুন।',
-                action: () => onNavigate('resources', 'pdfs'),
-                cta: 'রিসোর্স দেখুন',
+                title: 'ICT ও বিজ্ঞান হ্যান্ডনোটস',
+                desc: 'কম্পিউটারের প্রজন্ম, উদ্ভাবক চার্ট, ওয়ান-লাইনার এবং পদার্থ, রসায়ন ও জীববিজ্ঞান নোট।',
+                action: () => onNavigate('ict'),
+                cta: 'নোটস পড়ুন',
               },
             ].map((item, idx) => {
               const Icon = item.icon;

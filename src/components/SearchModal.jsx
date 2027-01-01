@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, BookOpen, Calendar, Briefcase, FileText, Play } from 'lucide-react';
+import { Search, X, BookOpen, Calendar, Briefcase, FileText, Play, Cpu } from 'lucide-react';
 import { QUESTION_BANK } from '../data/questions';
 import { JOB_CIRCULARS, ROUTINES, PDF_RESOURCES, VIDEO_CLASSES } from '../data/content';
+import { ICT_CHAPTERS, SCIENCE_CHAPTERS } from '../data/ictScience';
 
-const QUICK_TAGS = ['বিসিএস', 'ব্যাংক', 'সংবিধান', 'মুক্তিযুদ্ধ', 'NTRCA', 'প্রাইমারি'];
+const QUICK_TAGS = ['বিসিএস', 'ব্যাংক', 'সংবিধান', 'ENIAC', 'ভিটামিন', 'প্রাইমারি'];
 
 export default function SearchModal({ open, onClose, onNavigate }) {
   const [query, setQuery] = useState('');
@@ -21,6 +22,18 @@ export default function SearchModal({ open, onClose, onNavigate }) {
     const q = query.trim().toLowerCase();
     if (!q) return [];
     const items = [];
+
+    [...ICT_CHAPTERS, ...SCIENCE_CHAPTERS].forEach((ch) => {
+      if (JSON.stringify(ch).toLowerCase().includes(q)) {
+        items.push({
+          type: 'নোটস',
+          label: `${ch.badge}: ${ch.title}`,
+          sub: ch.subtitle,
+          target: 'ict',
+          icon: Cpu,
+        });
+      }
+    });
 
     QUESTION_BANK.forEach((item) => {
       if (

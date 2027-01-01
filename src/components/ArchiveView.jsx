@@ -26,13 +26,14 @@ const BCS_PRESET_MAP = {
 export default function ArchiveView({
   initialExam = 'ALL',
   initialBcs = 'ALL',
+  initialSubject = 'all',
   bookmarks,
   onToggleBookmark,
   onStartExam,
 }) {
   const [examFilter, setExamFilter] = useState(initialExam);
   const [bcsBatchFilter, setBcsBatchFilter] = useState(initialBcs);
-  const [subjectFilter, setSubjectFilter] = useState('all');
+  const [subjectFilter, setSubjectFilter] = useState(initialSubject);
   const [difficultyFilter, setDifficultyFilter] = useState('ALL');
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
   const [search, setSearch] = useState('');
@@ -46,6 +47,10 @@ export default function ArchiveView({
   useEffect(() => {
     setBcsBatchFilter(initialBcs);
   }, [initialBcs]);
+
+  useEffect(() => {
+    setSubjectFilter(initialSubject);
+  }, [initialSubject]);
 
   const examCounts = useMemo(() => {
     const map = { ALL: QUESTION_BANK.length };

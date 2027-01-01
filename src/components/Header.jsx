@@ -13,6 +13,7 @@ import {
   Home,
   Shield,
   Download,
+  Cpu,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { id: 'home', label: 'হোম', icon: Home },
   { id: 'exam', label: 'লাইভ পরীক্ষা', icon: PlayCircle },
   { id: 'archive', label: 'প্রশ্নব্যাংক', icon: BookOpen },
+  { id: 'ict', label: 'ICT ও বিজ্ঞান', icon: Cpu },
   { id: 'police', label: 'পুলিশ পদোন্নতি', icon: Shield },
   { id: 'resources', label: 'রিসোর্স ও OMR', icon: FileText },
   { id: 'tools', label: 'কম্পাস ও টুলস', icon: Compass },
@@ -76,7 +78,7 @@ export default function Header({
               <button
                 key={item.id}
                 onClick={() => navigate(item.id)}
-                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12.5px] font-semibold transition-all ${
                   active
                     ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
                     : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/80'

@@ -27,6 +27,7 @@ import ToolsView from './components/ToolsView';
 import PackagesView from './components/PackagesView';
 import AdminView from './components/AdminView';
 import PoliceView from './components/PoliceView';
+import IctScienceView from './components/IctScienceView';
 
 function loadStorage(key, fallback) {
   try {
@@ -42,6 +43,7 @@ export default function App() {
   const [resourceSubTab, setResourceSubTab] = useState('routines');
   const [archiveInitialExam, setArchiveInitialExam] = useState('ALL');
   const [archiveInitialBcs, setArchiveInitialBcs] = useState('ALL');
+  const [archiveInitialSubject, setArchiveInitialSubject] = useState('all');
   const [examPresetId, setExamPresetId] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -128,6 +130,7 @@ export default function App() {
     if (view === 'archive') {
       setArchiveInitialExam('ALL');
       setArchiveInitialBcs('ALL');
+      setArchiveInitialSubject('all');
     }
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -139,9 +142,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleFilterArchive = (examId, bcsBatch = 'ALL') => {
+  const handleFilterArchive = (examId, bcsBatch = 'ALL', subjectId = 'all') => {
     setArchiveInitialExam(examId);
     setArchiveInitialBcs(bcsBatch);
+    setArchiveInitialSubject(subjectId);
     setActiveView('archive');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -189,8 +193,15 @@ export default function App() {
           <ArchiveView
             initialExam={archiveInitialExam}
             initialBcs={archiveInitialBcs}
+            initialSubject={archiveInitialSubject}
             bookmarks={bookmarks}
             onToggleBookmark={toggleBookmark}
+            onStartExam={handleStartExam}
+          />
+        )}
+        {activeView === 'ict' && (
+          <IctScienceView
+            onPracticeMcq={() => handleFilterArchive('ALL', 'ALL', 'বিজ্ঞান ও আইসিটি')}
             onStartExam={handleStartExam}
           />
         )}
