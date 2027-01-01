@@ -1,0 +1,21 @@
+{
+  "name": "প্রস্তুতি লাইভ (LivePrep BD)",
+  "short_name": "প্রস্তুতি লাইভ",
+  "description": "বাংলাদেশের বিসিএস, ব্যাংক, প্রাইমারি, NTRCA, গ্রেড ৯-২০, বার কাউন্সিল ও BJS পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি অ্যাপ।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1e3a8a",
+  "background_color": "#0b132b",
+  "lang": "bn",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

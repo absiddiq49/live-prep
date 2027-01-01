@@ -10,6 +10,9 @@ import {
   Sparkles,
   CheckCircle2,
   Send,
+  Smartphone,
+  Monitor,
+  Download,
 } from 'lucide-react';
 import Header from './components/Header';
 import BrandLogo from './components/BrandLogo';
@@ -42,6 +45,15 @@ export default function App() {
   const [examPresetId, setExamPresetId] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.navigator?.standalone === true
+    );
+  });
   const [showSplash, setShowSplash] = useState(true);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -49,6 +61,37 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => loadStorage('liveprep_dark', false));
   const [bookmarks, setBookmarks] = useState(() => loadStorage('liveprep_bookmarks', []));
   const [examHistory, setExamHistory] = useState(() => loadStorage('liveprep_history', []));
+
+  useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const onAppInstalled = () => {
+      setIsInstalled(true);
+      setDeferredPrompt(null);
+      setInstallModalOpen(false);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+      }
+      setDeferredPrompt(null);
+      return;
+    }
+    setInstallModalOpen(true);
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -72,6 +115,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setSupportOpen(false);
+        setInstallModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -120,6 +164,8 @@ export default function App() {
         setDarkMode={setDarkMode}
         onOpenSearch={() => setSearchOpen(true)}
         bookmarkCount={bookmarks.length}
+        onInstallApp={handleInstallApp}
+        isInstalled={isInstalled}
       />
 
       <main className="flex-1">
@@ -382,6 +428,80 @@ export default function App() {
 
       {/* Global Search Modal */}
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={handleNavigate} />
+
+      {/* Cross-Device App Install Modal */}
+      {installModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          onClick={() => setInstallModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+                  <Download className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    সকল ডিভাইসে অ্যাপ হিসেবে লোড করুন
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Android, iPhone/iPad, Windows ও Mac — অফলাইন সাপোর্টসহ
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setInstallModalOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3 text-sm">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                  <Smartphone className="h-4 w-4 text-emerald-600" />
+                  Android (Chrome / Edge)
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  ব্রাউজারের উপরের ডানদিকে <strong>⋮ মেনু</strong> → <strong>“Add to Home screen”</strong> বা <strong>“Install app”</strong>-এ ট্যাপ করুন।
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                  <Smartphone className="h-4 w-4 text-blue-600" />
+                  iPhone / iPad (Safari)
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  Safari-র নিচে <strong>Share (↑)</strong> আইকনে ট্যাপ করে <strong>“Add to Home Screen”</strong> সিলেক্ট করুন।
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+                  <Monitor className="h-4 w-4 text-indigo-600" />
+                  Windows / Mac / Linux (Chrome বা Edge)
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  অ্যাড্রেস বারের ডানদিকে থাকা <strong>Install (⊕)</strong> আইকন অথবা <strong>⋮ → Save and share → Install LivePrep BD</strong> ক্লিক করুন।
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setInstallModalOpen(false)}
+              className="mt-5 w-full rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700"
+            >
+              বুঝেছি
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Clean Floating Support Button */}
       <div className="no-print fixed right-4 bottom-4 z-30">

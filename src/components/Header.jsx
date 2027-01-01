@@ -12,6 +12,7 @@ import {
   CreditCard,
   Home,
   Shield,
+  Download,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
@@ -25,7 +26,16 @@ const NAV_ITEMS = [
   { id: 'packages', label: 'প্যাকেজ', icon: CreditCard },
 ];
 
-export default function Header({ activeView, setActiveView, darkMode, setDarkMode, onOpenSearch, bookmarkCount }) {
+export default function Header({
+  activeView,
+  setActiveView,
+  darkMode,
+  setDarkMode,
+  onOpenSearch,
+  bookmarkCount,
+  onInstallApp,
+  isInstalled,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navigate = (id) => {
@@ -106,6 +116,17 @@ export default function Header({ activeView, setActiveView, darkMode, setDarkMod
             {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
+          {!isInstalled && onInstallApp && (
+            <button
+              onClick={onInstallApp}
+              className="flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+              title="সকল ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">অ্যাপ ইনস্টল</span>
+            </button>
+          )}
+
           <button
             onClick={() => navigate('exam')}
             className="hidden rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-4 py-2 text-sm font-bold text-white shadow-md shadow-orange-500/25 transition hover:brightness-110 sm:inline-flex"
@@ -146,12 +167,25 @@ export default function Header({ activeView, setActiveView, darkMode, setDarkMod
               );
             })}
           </div>
-          <button
-            onClick={() => navigate('exam')}
-            className="mt-3 w-full rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 py-2.5 text-sm font-bold text-white shadow-md"
-          >
-            ফ্রি ডেমো পরীক্ষা শুরু করুন
-          </button>
+          <div className="mt-3 flex gap-2">
+            <button
+              onClick={() => navigate('exam')}
+              className="flex-1 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 py-2.5 text-sm font-bold text-white shadow-md"
+            >
+              ফ্রি ডেমো পরীক্ষা শুরু করুন
+            </button>
+            {!isInstalled && onInstallApp && (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  onInstallApp();
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500 bg-emerald-50 px-3.5 py-2.5 text-sm font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+              >
+                <Download className="h-4 w-4" /> অ্যাপ
+              </button>
+            )}
+          </div>
         </div>
       )}
     </header>

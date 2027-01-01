@@ -24,6 +24,10 @@ function formatTime(sec) {
 }
 
 function buildQuestions(preset) {
+  if (preset.subjectFilter) {
+    const exact = QUESTION_BANK.filter((q) => q.subject === preset.subjectFilter);
+    return exact.slice(0, preset.questionCount);
+  }
   if (preset.yearFilter) {
     const exact = QUESTION_BANK.filter((q) => q.exam === preset.exam && q.year === preset.yearFilter);
     return exact.slice(0, preset.questionCount);
